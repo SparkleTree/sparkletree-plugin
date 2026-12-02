@@ -8,6 +8,7 @@ Any change to a tool schema on the server bumps the plugin version, gets a note 
 - The agents `campaign-reviewer` and `analytics-digest` are removed. Their `disallowedTools`, `skills` and `model: inherit` keys are refused. The `review-variants` and `analytics` skills do the same work in the main conversation and still ask before any edit; `launch-campaign`, `analytics` and `agency-workspaces` no longer hand off to the agents.
 - Skills carry only `name` and `description`. `argument-hint` is gone from `adapt`, `analytics` and `launch`, and `disable-model-invocation` from `launch` and `setup`, so the model may now load `setup` and `launch` when a request fits; typing them still works.
 - `scripts/` is gone. The maintainer and CI scripts moved to the monorepo (`docs/plugin-submissions/plugin-ci/scripts/`) and travel inside the included CI file. CI now also fails on a file type or frontmatter key the directory refuses.
+- The plugin description in the Claude and Codex manifests no longer mentions the agents.
 - No tool schema changed. Nothing here is for the OpenAI re-review or a Cursor release.
 
 ## 0.7.8
