@@ -1,6 +1,6 @@
 # SparkleTree plugin: orientation for agents
 
-You are in the SparkleTree plugin repository. It packages skills, two agents and one remote MCP server declaration for Claude Code, Codex, ChatGPT, Gemini CLI, Cursor and any MCP client. The server itself is not in this repo; it runs at `https://app.sparkletree.io/api/mcp` and is owned by the SparkleTree monorepo.
+You are in the SparkleTree plugin repository. It packages skills and one remote MCP server declaration for Claude Code, Codex, ChatGPT, Gemini CLI, Cursor and any MCP client. The server itself is not in this repo; it runs at `https://app.sparkletree.io/api/mcp` and is owned by the SparkleTree monorepo.
 
 ## If you are here to use SparkleTree
 
@@ -10,16 +10,16 @@ Read `skills/sparkletree/SKILL.md` first. It carries the rules that every other 
 
 Layout (only `plugin.json` and `marketplace.json` live in `.claude-plugin/`; everything else sits at the root):
 
-- `.claude-plugin/plugin.json`: manifest. `name` is `sparkletree` and must not change (it namespaces skills and agents, and scopes MCP tool names to `mcp__plugin_sparkletree_sparkletree__<tool>`).
+- `.claude-plugin/plugin.json`: manifest. `name` is `sparkletree` and must not change (it namespaces skills, and scopes MCP tool names to `mcp__plugin_sparkletree_sparkletree__<tool>`).
 - `.claude-plugin/marketplace.json`: one-plugin marketplace with `source: "./"`.
 - `.codex-plugin/plugin.json`: Codex manifest. Same identity and version as `.claude-plugin/plugin.json`, plus the `interface` block the OpenAI portal reads (display name, category, links). `interface.composerIcon` and `interface.logo` name the same file that `.claude-plugin/plugin.json` names as `icon`; without them ChatGPT desktop and Codex show a generated icon for a plugin added from a marketplace or the repository. The OpenAI portal listing still takes its own logo upload. Paths are relative and start with `./`; `skills` and `mcpServers` point at the same files Claude Code uses.
 - `.mcp.json`: the remote server. Loads as `plugin:sparkletree:sparkletree`, so its tools are `mcp__plugin_sparkletree_sparkletree__<tool>`. When the user already has SparkleTree as a claude.ai connector for the same URL, Claude Code suppresses the plugin's copy as a duplicate (debug log: "Lazy dedup") and the tools appear under the connector's own server id (`mcp__<connector-id>__<tool>`).
-- `skills/<name>/SKILL.md` plus `references/`: thirteen model-invocable skills and two user-invoked commands (`setup`, `launch`, both `disable-model-invocation: true`). Descriptions open with SparkleTree and the main use case, stay under 460 characters, and never rely on the description alone: when the host's skill listing overflows, only the name survives, so the name must say what the skill does. Bodies stay under 500 lines; long material goes in `references/`.
-- `agents/`: `campaign-reviewer` and `analytics-digest`, both read-only via `disallowedTools` listing every write tool (including `upload_asset`) under both the plugin-scoped and the bare server name. A claude.ai connector's tool ids cannot be named there, so each agent's instructions forbid write tools under any server name.
+- `skills/<name>/SKILL.md` plus `references/`: thirteen model-invocable skills plus `setup` and `launch`, which are meant to be typed as commands. Frontmatter is `name` and `description` only: Anthropic's directory refuses other keys (`argument-hint`, `disable-model-invocation`, `allowed-tools` and the like) from organizations that are not Verified, and `ci-validate.sh` fails on them. Descriptions open with SparkleTree and the main use case, stay under 460 characters, and never rely on the description alone: when the host's skill listing overflows, only the name survives, so the name must say what the skill does. Bodies stay under 500 lines; long material goes in `references/`.
+- No agents. The read-only `campaign-reviewer` and `analytics-digest` were removed in 0.7.9 because their frontmatter (`disallowedTools`, `skills`, `model: inherit`) is refused by the directory; the `review-variants` and `analytics` skills do the same work. Do not add an agent before SparkleTree is a Verified organization.
 - No hooks. Anthropic's directory accepts command hooks only from Verified organizations, and SparkleTree is not one yet, so do not add a hook of type `command` (type `prompt` is allowed). The skills confirm spend and live changes in chat, and the server refuses what the user's role, plan, credits or daily limits do not allow, with an error that names the remedy.
-- `scripts/`: maintainer tooling only (jq, git, curl), never run by the plugin. `bump-version.sh` moves a version, `ci-validate.sh` and `ci-check-bump.sh` are the push checks, `ci-tag.sh` tags on main (see "Versions" in README.md), `test-ci-check-bump.sh` checks which changes need a bump.
+- No scripts or other files outside Markdown, text, JSON, YAML and images (plus `LICENSE` and `.gitignore`): the directory refuses them from an organization that is not Verified. Maintainer and CI tooling lives in the monorepo at `docs/plugin-submissions/plugin-ci/scripts/` (`bump-version.sh` moves a version, `ci-validate.sh` and `ci-check-bump.sh` are the push checks, `ci-tag.sh` tags on main, `test-ci-check-bump.sh` checks which changes need a bump; see "Versions" in README.md).
 - `evals/`: one case per model-invocable skill, plus `squid-templates` and `brand-page`, in the layout that Claude Code's plugin eval command reads (`prompt.md` + `graders/*.md`).
-- `.gitlab-ci.yml`: only an `include:` of `docs/plugin-submissions/plugin-ci/gitlab-ci.yml` in the monorepo. Change CI there. The jobs run in this project with its CI variables and call the scripts here. The definition stays out of this repo because the directory validator reads every file here as plugin content and holds the listing over the registry signing key and tool downloads.
+- `.gitlab-ci.yml`: only an `include:` of `docs/plugin-submissions/plugin-ci/gitlab-ci.yml` in the monorepo. Change CI there. The jobs run in this project with its CI variables; the scripts travel inside that CI file. The definition stays out of this repo because the directory validator reads every file here as plugin content and holds the listing over the registry signing key and tool downloads.
 - `server.json`: official MCP registry manifest (`io.sparkletree/sparkletree`). Its version tracks the hosted server, not the plugin; see "Versions" in README.md.
 - `gemini-extension.json`: Gemini CLI manifest; points at the same server and uses this file as context. Same version as `.claude-plugin/plugin.json`.
 - Directory-submission runbooks (one file per venue, ordered checklist, rulings) live in the private monorepo at `sparkletree-project/docs/plugin-submissions/`, not here. Nothing is submitted by agents without the rulings named there.
@@ -35,9 +35,9 @@ The skills are written for the 17-tool `external_default` surface. Every client,
 claude plugin validate --strict .                            # resolves to the marketplace file only
 claude plugin validate --strict .claude-plugin/plugin.json   # the plugin itself
 claude plugin validate --strict skills
-claude plugin validate --strict agents
-sh scripts/ci-validate.sh && sh scripts/ci-check-bump.sh
-sh scripts/test-ci-check-bump.sh
+PLUGIN_CI=../sparkletree-project/docs/plugin-submissions/plugin-ci/scripts   # your monorepo checkout
+sh $PLUGIN_CI/ci-validate.sh && sh $PLUGIN_CI/ci-check-bump.sh
+sh $PLUGIN_CI/test-ci-check-bump.sh
 ```
 
 Writing rules for anything a person reads: plain sentences, sentence-case headings, no em dashes, no marketing adjectives, say what happens and who pays for what. Never the word "brief" in user-facing copy; server identifiers such as `campaign_brief` stay as they are. When a text says what SparkleTree is, take the wording from the canonical description (`docs/about-sparkletree.md` in the monorepo) and never reuse a retired one.

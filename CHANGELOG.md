@@ -2,6 +2,14 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.9
+
+- Anthropic's directory refused 0.7.8: from an organization that is not Verified it accepts only Markdown, text, JSON, YAML and image files, and only its allowed frontmatter keys. This release passes both rules.
+- The agents `campaign-reviewer` and `analytics-digest` are removed. Their `disallowedTools`, `skills` and `model: inherit` keys are refused. The `review-variants` and `analytics` skills do the same work in the main conversation and still ask before any edit; `launch-campaign`, `analytics` and `agency-workspaces` no longer hand off to the agents.
+- Skills carry only `name` and `description`. `argument-hint` is gone from `adapt`, `analytics` and `launch`, and `disable-model-invocation` from `launch` and `setup`, so the model may now load `setup` and `launch` when a request fits; typing them still works.
+- `scripts/` is gone. The maintainer and CI scripts moved to the monorepo (`docs/plugin-submissions/plugin-ci/scripts/`) and travel inside the included CI file. CI now also fails on a file type or frontmatter key the directory refuses.
+- No tool schema changed. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.8
 
 - Skill `surfaces-and-embed`: the React SDK steps now use the setup commands of `@sparkletree/cli` 0.16.0. `init` registers the site and writes the env file, `add provider` writes a provider for the project's framework, `doctor` checks the key, the site, the campaign and the page's content security policy, and `dev` runs a local mock edge for the degrade test. Signing in stays the user's step: the skill tells the agent to ask for `login` and never to approve it.

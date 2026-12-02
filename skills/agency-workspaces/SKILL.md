@@ -33,7 +33,7 @@ The bare URL serves `external_default`. Narrower profiles (analytics_read, campa
 
 ## Cross-client reporting
 
-Run the digest (the `sparkletree:analytics-digest` agent or `skills/sparkletree` plus `query_analytics`) once per connection and merge client-side. Label every number with its workspace. Impressions and Reach stay separate per workspace; do not sum Reach across workspaces, sessions are per site.
+Run the digest (`skills/analytics`, or `skills/sparkletree` plus `query_analytics`) once per connection and merge client-side. Label every number with its workspace. Impressions and Reach stay separate per workspace; do not sum Reach across workspaces, sessions are per site.
 
 ## Revocation
 

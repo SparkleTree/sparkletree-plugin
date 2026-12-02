@@ -1,12 +1,11 @@
 ---
 name: analytics
 description: SparkleTree campaign analytics and reports. Answer how campaigns did, which variant is winning, what stalled, or write a weekly digest for a window (default 7 days), with Impressions and Reach kept separate. Reads only; proposed variant edits wait for approval. Use for how did my campaigns do, results, performance, weekly report, digest, CTR, which ad wins.
-argument-hint: "[days or question]"
 ---
 
 Answer the analytics question, or write the digest for the last $ARGUMENTS days (default 7). Reads only.
 
-Where subagents exist, hand the digest to the `sparkletree:analytics-digest` agent and relay its result. Otherwise:
+Steps:
 
 1. `get_platform_info` `topic: "organization"`; name the workspace.
 2. `query_analytics` `action: snapshot` with `startDate`, `endDate` (inclusive), `granularity: "day"`, `sections: ["summary"]`. Widen `sections` only when the question needs it (`breakdowns` for per-campaign columns, `funnel` for drop-off, `timeseries` for a trend). `creatives` (with `creativesLimit`, default 50) answers "which ad wins" across channels: an overview by channel (signage, web, brand pages, socials, QR scans) and one row per creative with its figures per channel. `spend` is plan gated and fails the whole call without the plan; ask for it alone. For a CSV, `action: export` with `includeCreatives: true` adds a creative breakdown.

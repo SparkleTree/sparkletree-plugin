@@ -51,4 +51,4 @@ The troubleshoot-connection skill walks the same list with more detail. Support:
 
 ## Remove
 
-`/plugin uninstall sparkletree` removes the skills, agents and server declaration. Revoke a hand-added connector in the client's settings. Disable API keys under Settings, API keys in the dashboard.
+`/plugin uninstall sparkletree` removes the skills and server declaration. Revoke a hand-added connector in the client's settings. Disable API keys under Settings, API keys in the dashboard.

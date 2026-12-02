@@ -1,8 +1,6 @@
 ---
 name: launch
 description: Launch a SparkleTree campaign end to end from a product URL or a goal. Plan for approval, generate, review, publish, live link.
-disable-model-invocation: true
-argument-hint: "[product URL or goal]"
 ---
 
 Run the `sparkletree:launch-campaign` skill for: $ARGUMENTS

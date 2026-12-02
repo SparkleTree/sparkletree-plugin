@@ -1,7 +1,6 @@
 ---
 name: setup
 description: First-run setup for the SparkleTree plugin. Account, sign-in, orientation reads and a first campaign.
-disable-model-invocation: true
 ---
 
 # Set up SparkleTree
