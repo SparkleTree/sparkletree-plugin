@@ -2,6 +2,12 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.11
+
+- Anthropic's directory refused 0.7.10 because the `products` skill told the model to run the `curl` line that `upload_asset` `create_upload` returns, which is text from the server. The `products` and `brand` skills and the tool reference now write the upload command out themselves: the model takes only `uploadUrl` from the answer (it must start with `https://` and hold no single quote), the file is the one the user named, and the `curl` field in the answer is never run. The `brand` skill's `create_file_upload` step uses the same command.
+- README "What the plugin runs, sends and fetches" names this command.
+- No tool schema changed. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.10
 
 - Anthropic's directory refused 0.7.9: from an organization that is not Verified it refuses `CLAUDE.md`, `CLAUDE.local.md` and `AGENTS.md` files and `.claude/rules/` folders. `AGENTS.md` is now `ORIENTATION.md`, with the same content; README links to it and `gemini-extension.json` names it as its context file.

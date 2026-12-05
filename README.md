@@ -72,6 +72,7 @@ Point the client at `https://app.sparkletree.io/api/mcp` over streamable HTTP. A
 ## What the plugin runs, sends and fetches
 
 - Tool calls go to `https://app.sparkletree.io/api/mcp` and run as you, in one workspace, with your role.
+- To upload a local file over 1 MB, the `products` and `brand` skills have the model run one `curl` command that is written out in the skill. It sends only the file you named, to the upload address the server gave. A command the server returns is never run.
 - Nothing else. The plugin has no hooks and no telemetry, runs no scripts on your machine and makes no network calls of its own.
 
 ## Who pays for what
