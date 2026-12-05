@@ -1,6 +1,6 @@
 ---
 name: adapt
-description: SparkleTree live copy changes from one sentence, once now or on a schedule. Turns a request like each morning at 6 rewrite the hero around the meme of the day into a read, a brand-checked draft and one approved write to campaign copy, the active variant, the concierge, the brand voice or the brand page, then sets up the recurring task. Free writes only. Use for every day, each morning, when it rains, keep it fresh, rotate the message.
+description: SparkleTree live copy changes from one sentence, once now or on a schedule. Turns a request like each morning at 6 rewrite the hero around the meme of the day into a read, a brand-checked draft and one approved write to campaign copy, the active variant, the concierge, the brand voice or the brand page, then sets up the recurring task. Only writes that cost no credits. Use for every day, each morning, when it rains, keep it fresh, rotate the message.
 ---
 
 Adapt live SparkleTree behaviour to: $ARGUMENTS

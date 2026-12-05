@@ -1,8 +1,7 @@
 {
   "name": "sparkletree",
-  "displayName": "SparkleTree",
-  "version": "0.7.11",
-  "description": "Build your brand and web presence, and create, publish and measure SparkleTree campaigns online and on screens, from your AI: skills for the campaign craft and the SparkleTree MCP server.",
+  "version": "0.7.12",
+  "description": "Work in your SparkleTree workspace from your AI. It reads and changes your brand book, brand page and brand site, products and their images, campaigns, variants and Squid designs, screens and surfaces, videos and social post schedules: it creates, edits, publishes, deploys and deletes, uploads files, starts generations and renders that use credits or daily limits, and reads analytics. It asks before anything that goes live, spends credits or deletes.",
   "author": {
     "name": "SparkleTree",
     "email": "support@sparkletree.io",
@@ -10,11 +9,8 @@
   },
   "homepage": "https://sparkletree.io",
   "repository": "https://gitlab.com/sparkletree/sparkletree-plugin",
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://docs.sparkletree.io/developers/agents/",
-  "supportUrl": "https://github.com/SparkleTree/sparkletree-plugin/blob/main/SETUP.md#if-something-fails",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://app.sparkletree.io/legal/privacy",
-  "termsOfServiceUrl": "https://app.sparkletree.io/legal/terms",
   "license": "MIT",
   "keywords": ["sparkletree", "marketing", "campaigns", "analytics", "mcp", "brand", "video", "signage"]
 }

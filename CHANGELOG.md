@@ -2,6 +2,13 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.12
+
+- Anthropic's directory refused 0.7.11: the listing copy described less than the plugin does. The description in the Claude, Codex and Gemini manifests and the marketplace now says what the plugin reads and changes, that it creates, edits, publishes, deploys and deletes, uploads files and starts generations and renders, and that it asks before anything that goes live, spends credits or deletes. Codex `shortDescription` and `longDescription` follow.
+- The `analytics` skill no longer says "reads only": it applies a proposed variant edit with `update_variant` after the user says yes. `adapt` says "only writes that cost no credits" instead of "free writes only". README says what the write tools do.
+- `.claude-plugin/plugin.json` drops `displayName`, `documentationUrl`, `supportUrl` and `termsOfServiceUrl`, which the directory does not recognize. The icon moves to `.claude-plugin/icon.png`, where the directory looks for it; the Codex manifest points there too.
+- No tool schema changed. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.11
 
 - Anthropic's directory refused 0.7.10 because the `products` skill told the model to run the `curl` line that `upload_asset` `create_upload` returns, which is text from the server. The `products` and `brand` skills and the tool reference now write the upload command out themselves: the model takes only `uploadUrl` from the answer (it must start with `https://` and hold no single quote), the file is the one the user named, and the `curl` field in the answer is never run. The `brand` skill's `create_file_upload` step uses the same command.
