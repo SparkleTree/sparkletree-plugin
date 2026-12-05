@@ -109,7 +109,7 @@ claude --plugin-dir .
 claude plugin eval . --allow-tools Skill
 ```
 
-Layout, tool-name notes and writing rules are in [AGENTS.md](AGENTS.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Layout, tool-name notes and writing rules are in [ORIENTATION.md](ORIENTATION.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Versions
 

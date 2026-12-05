@@ -1,8 +1,8 @@
 {
   "name": "sparkletree",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "Build your brand and web presence, and create, publish and measure SparkleTree campaigns online and on screens, from Gemini CLI. Remote MCP server with OAuth 2.1; skills for the campaign craft.",
-  "contextFileName": "AGENTS.md",
+  "contextFileName": "ORIENTATION.md",
   "mcpServers": {
     "sparkletree": {
       "httpUrl": "https://app.sparkletree.io/api/mcp",

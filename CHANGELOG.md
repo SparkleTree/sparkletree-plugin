@@ -2,6 +2,12 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.10
+
+- Anthropic's directory refused 0.7.9: from an organization that is not Verified it refuses `CLAUDE.md`, `CLAUDE.local.md` and `AGENTS.md` files and `.claude/rules/` folders. `AGENTS.md` is now `ORIENTATION.md`, with the same content; README links to it and `gemini-extension.json` names it as its context file.
+- CI now also fails on those file names.
+- No tool schema changed. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.9
 
 - Anthropic's directory refused 0.7.8: from an organization that is not Verified it accepts only Markdown, text, JSON, YAML and image files, and only its allowed frontmatter keys. This release passes both rules.
