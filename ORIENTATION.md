@@ -36,9 +36,8 @@ The skills are written for the 17-tool `external_default` surface. Every client,
 claude plugin validate --strict .                            # resolves to the marketplace file only
 claude plugin validate --strict .claude-plugin/plugin.json   # the plugin itself
 claude plugin validate --strict skills
-PLUGIN_CI=../sparkletree-project/docs/plugin-submissions/plugin-ci/scripts   # your monorepo checkout
-sh $PLUGIN_CI/ci-validate.sh && sh $PLUGIN_CI/ci-check-bump.sh
-sh $PLUGIN_CI/test-ci-check-bump.sh
 ```
+
+Then run the CI checks from the monorepo. How to run them, and how to bump a version, is in `docs/plugin-submissions/plugin-ci/README.md` there. This repo carries no command that runs one of those scripts: the directory refuses a plugin whose text runs a file it cannot see (0.7.13).
 
 Writing rules for anything a person reads: plain sentences, sentence-case headings, no em dashes, no marketing adjectives, say what happens and who pays for what. Never the word "brief" in user-facing copy; server identifiers such as `campaign_brief` stay as they are. When a text says what SparkleTree is, take the wording from the canonical description (`docs/about-sparkletree.md` in the monorepo) and never reuse a retired one.

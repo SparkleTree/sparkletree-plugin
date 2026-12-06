@@ -2,6 +2,11 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.13
+
+- Anthropic's directory refused 0.7.12 with "scripts the validator couldn't follow": README and ORIENTATION.md held commands that run the maintainer scripts (`ci-validate.sh`, `ci-check-bump.sh`, `bump-version.sh`, `test-ci-check-bump.sh`), which live in the monorepo and not in this repo. Those commands are gone; both files now point to the monorepo's `docs/plugin-submissions/plugin-ci/README.md` in prose.
+- No skill, tool schema or server change. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.12
 
 - Anthropic's directory refused 0.7.11: the listing copy described less than the plugin does. The description in the Claude, Codex and Gemini manifests and the marketplace now says what the plugin reads and changes, that it creates, edits, publishes, deploys and deletes, uploads files and starts generations and renders, and that it asks before anything that goes live, spends credits or deletes. Codex `shortDescription` and `longDescription` follow.

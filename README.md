@@ -131,8 +131,8 @@ The rules:
 
 Releasing:
 
-1. From this repo's root, with `PLUGIN_CI` set to `docs/plugin-submissions/plugin-ci/scripts` in a monorepo checkout: `sh $PLUGIN_CI/bump-version.sh plugin 0.1.4` rewrites the three manifests and opens a changelog stub; `sh $PLUGIN_CI/bump-version.sh server 1.0.3` rewrites `server.json` and adds a changelog line. Fill in the stub.
-2. `sh $PLUGIN_CI/ci-validate.sh && sh $PLUGIN_CI/ci-check-bump.sh` runs the same checks CI runs.
+1. Bump the version with the maintainer tooling in the SparkleTree monorepo (`docs/plugin-submissions/plugin-ci/README.md` there says how). It rewrites the three manifests, or `server.json`, and opens a changelog stub. Fill in the stub.
+2. Run the same checks CI runs, as that README describes.
 3. Commit and push. On `main`, CI tags the commit `plugin-v<version>`, and the publish job tags `server-v<version>` once the registry lists that version.
 
 What CI enforces on every push (`ci-validate.sh`, `ci-check-bump.sh`):
