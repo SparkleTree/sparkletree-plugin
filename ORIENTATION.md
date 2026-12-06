@@ -8,23 +8,23 @@ Read `skills/sparkletree/SKILL.md` first. It carries the rules that every other 
 
 ## If you are here to change the plugin
 
-Layout (only `plugin.json` and `marketplace.json` live in `.claude-plugin/`; everything else sits at the root):
+Layout (only `plugin.json`, `marketplace.json` and the listing icon live in `.claude-plugin/`; everything else sits at the root):
 
 - `.claude-plugin/plugin.json`: manifest. `name` is `sparkletree` and must not change (it namespaces skills, and scopes MCP tool names to `mcp__plugin_sparkletree_sparkletree__<tool>`).
 - `.claude-plugin/marketplace.json`: one-plugin marketplace with `source: "./"`.
 - `.codex-plugin/plugin.json`: Codex manifest. Same identity and version as `.claude-plugin/plugin.json`, plus the `interface` block the OpenAI portal reads (display name, category, links). `interface.composerIcon` and `interface.logo` name the same file that `.claude-plugin/plugin.json` names as `icon`; without them ChatGPT desktop and Codex show a generated icon for a plugin added from a marketplace or the repository. The OpenAI portal listing still takes its own logo upload. Paths are relative and start with `./`; `skills` and `mcpServers` point at the same files Claude Code uses.
 - `.mcp.json`: the remote server. Loads as `plugin:sparkletree:sparkletree`, so its tools are `mcp__plugin_sparkletree_sparkletree__<tool>`. When the user already has SparkleTree as a claude.ai connector for the same URL, Claude Code suppresses the plugin's copy as a duplicate (debug log: "Lazy dedup") and the tools appear under the connector's own server id (`mcp__<connector-id>__<tool>`).
-- `skills/<name>/SKILL.md` plus `references/`: fifteen skills; `setup` and `launch` are meant to be typed as commands but, since 0.7.9, the model may load them too. Frontmatter is `name` and `description` only: Anthropic's directory refuses other keys (`argument-hint`, `disable-model-invocation`, `allowed-tools` and the like) from organizations that are not Verified, and `ci-validate.sh` fails on them. Descriptions open with SparkleTree and the main use case, stay under 460 characters, and never rely on the description alone: when the host's skill listing overflows, only the name survives, so the name must say what the skill does. Bodies stay under 500 lines; long material goes in `references/`.
+- `skills/<name>/SKILL.md` plus `references/`: fifteen skills; `setup` and `launch` are meant to be typed as commands but, since 0.7.9, the model may load them too. Frontmatter is `name` and `description` only: Anthropic's directory refuses other keys (`argument-hint`, `disable-model-invocation`, `allowed-tools` and the like) from organizations that are not Verified, and CI fails on them. Descriptions open with SparkleTree and the main use case, stay under 460 characters, and never rely on the description alone: when the host's skill listing overflows, only the name survives, so the name must say what the skill does. Bodies stay under 500 lines; long material goes in `references/`.
 - No agents. The `campaign-reviewer` and `analytics-digest` were removed in 0.7.9 because their frontmatter (`disallowedTools`, `skills`, `model: inherit`) is refused by the directory; the `review-variants` and `analytics` skills do the same work. Do not add an agent before SparkleTree is a Verified organization.
 - No hooks. Anthropic's directory accepts command hooks only from Verified organizations, and SparkleTree is not one yet, so do not add a hook of type `command` (type `prompt` is allowed). The skills confirm spend and live changes in chat, and the server refuses what the user's role, plan, credits or daily limits do not allow, with an error that names the remedy.
 - No `CLAUDE.md`, `CLAUDE.local.md` or `AGENTS.md` anywhere in the repo, and no `.claude/rules/` folder: the directory refuses them from an organization that is not Verified (0.7.10). That is why this file is `ORIENTATION.md`; `gemini-extension.json` names it as its context file.
-- No scripts or other files outside Markdown, text, JSON, YAML and images (plus `LICENSE` and `.gitignore`): the directory refuses them from an organization that is not Verified. Maintainer and CI tooling lives in the monorepo at `docs/plugin-submissions/plugin-ci/scripts/` (`bump-version.sh` moves a version, `ci-validate.sh` and `ci-check-bump.sh` are the push checks, `ci-tag.sh` tags on main, `test-ci-check-bump.sh` checks which changes need a bump; see "Versions" in README.md).
+- No scripts or other files outside Markdown, text, JSON, YAML and images (plus `LICENSE` and `.gitignore`): the directory refuses them from an organization that is not Verified. Maintainer and CI tooling lives in the monorepo under `docs/plugin-submissions/plugin-ci/` (version bumps, push validation, bump checks and tagging; see "Versions" in README.md).
 - `evals/`: one case per model-invocable skill, plus `squid-templates` and `brand-page`, in the layout that Claude Code's plugin eval command reads (`prompt.md` + `graders/*.md`).
 - `.gitlab-ci.yml`: only an `include:` of `docs/plugin-submissions/plugin-ci/gitlab-ci.yml` in the monorepo. Change CI there. The jobs run in this project with its CI variables; the scripts travel inside that CI file. The definition stays out of this repo because the directory validator reads every file here as plugin content and holds the listing over the registry signing key and tool downloads.
 - `server.json`: official MCP registry manifest (`io.sparkletree/sparkletree`). Its version tracks the hosted server, not the plugin; see "Versions" in README.md.
 - `gemini-extension.json`: Gemini CLI manifest; points at the same server and uses this file as context. Same version as `.claude-plugin/plugin.json`.
 - Directory-submission runbooks (one file per venue, ordered checklist, rulings) live in the private monorepo at `sparkletree-project/docs/plugin-submissions/`, not here. Nothing is submitted by agents without the rulings named there.
-- The OpenAI submission bundle is built outside this repo, by `docs/plugin-submissions/build-openai-bundle.sh` in the monorepo, from a checkout of this repo. Never commit a bundle here: it contains a nested `.claude-plugin/plugin.json`, which makes the claude.ai and Claude desktop marketplace importer reject the plugin, and Anthropic's directory validator holds any file here that names that path. `ci-validate.sh` fails if an `openai/` folder is present.
+- The OpenAI submission bundle is built outside this repo, by the bundle builder under `docs/plugin-submissions/` in the monorepo, from a checkout of this repo. Never commit a bundle here: it contains a nested `.claude-plugin/plugin.json`, which makes the claude.ai and Claude desktop marketplace importer reject the plugin, and Anthropic's directory validator holds any file here that names that path. CI fails if an `openai/` folder is present.
 
 ## Tool names
 
@@ -33,8 +33,8 @@ The skills are written for the 17-tool `external_default` surface. Every client,
 ## Checks before a commit
 
 ```sh
-claude plugin validate --strict .                            # resolves to the marketplace file only
-claude plugin validate --strict .claude-plugin/plugin.json   # the plugin itself
+claude plugin validate --strict .                                              # resolves to the marketplace file only
+claude plugin validate --profile directory --strict .claude-plugin/plugin.json # the plugin itself
 claude plugin validate --strict skills
 ```
 

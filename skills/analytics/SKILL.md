@@ -3,7 +3,7 @@ name: analytics
 description: SparkleTree campaign analytics and reports. Answer how campaigns did, which variant is winning, what stalled, or write a weekly digest for a window (default 7 days), with Impressions and Reach kept separate. Reads analytics; proposed variant edits are applied with update_variant only after the user says yes. Use for how did my campaigns do, results, performance, weekly report, digest, CTR, which ad wins.
 ---
 
-Answer the analytics question, or write the digest for the last $ARGUMENTS days (default 7). Read only, until the user says yes to a proposed edit.
+Answer the analytics question, or write the digest for the last $ARGUMENTS days (default 7). Reads analytics; apply any proposed `update_variant` edit only after the user says yes.
 
 Steps:
 

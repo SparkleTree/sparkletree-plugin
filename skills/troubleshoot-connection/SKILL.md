@@ -24,7 +24,6 @@ An unauthenticated call to `https://app.sparkletree.io/api/mcp` returns `401` wi
 | `forbidden` with a remedy | The user's role does not allow the action | Read the remedy; ask an admin or editor |
 | `precondition_failed` or `entitlement_required` | Quota, credits or plan feature | Tell the user; the action is blocked until the plan or quota changes. Published campaigns keep serving |
 | Tools present but the profile looks wrong | A `?profile=` value that is not a valid call code | Profile names are rejected; the connection falls back to the minimal profile. Use the bare URL or a real call code from the operator |
-| Session-start message says SparkleTree did not answer | The health check at `https://app.sparkletree.io/api/health` failed or timed out (2 s) | Try a read tool; if it also fails, wait and retry, then write to support |
 
 ## Verify a fix
 

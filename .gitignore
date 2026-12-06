@@ -7,7 +7,7 @@ key.pem
 mcp-registry-auth
 
 # The OpenAI submission bundle is built outside this repo (SparkleTree monorepo,
-# docs/plugin-submissions/build-openai-bundle.sh). Never commit one here:
+# under docs/plugin-submissions/). Never commit one here:
 # the claude.ai / Claude desktop marketplace importer rejects any nested .claude-plugin/plugin.json.
 openai/
 .infisical.json

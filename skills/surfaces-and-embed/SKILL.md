@@ -30,7 +30,7 @@ The Squid renders in place, served from the edge, showing the variant Adaptive C
 
 ## React SDK, the short version
 
-Needs `@sparkletree/*` 0.16.0 or later for the setup commands below. The docs for the installed version are in the packages: `npx @sparkletree/cli docs` lists them, `npx @sparkletree/cli docs quickstart` prints one.
+Needs `@sparkletree/*` 0.16.0 or later for the setup commands below. Confirm with the user before installing packages, running `@sparkletree/cli` commands, or writing files in their project. The docs for the installed version are in the packages: `npx @sparkletree/cli docs` lists them, `npx @sparkletree/cli docs quickstart` prints one.
 
 1. Detect: `package.json` has `next` or `react`. Confirm the package manager from the lockfile.
 2. Install: `npm install @sparkletree/core @sparkletree/react` (or the pnpm/yarn equivalent).

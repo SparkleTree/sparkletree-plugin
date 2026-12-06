@@ -39,7 +39,7 @@ On yes, make the single write from step 1. Saves republish automatically. Report
 
 ## 5. Make it recurring
 
-If the sentence has a schedule, create it in the host after the first run is approved. Claude Code: `/schedule` (a routine); a scheduled run has nobody to confirm spend, which is why the prompt stays on free writes. Claude.ai and Claude desktop: a scheduled task. ChatGPT: a scheduled task. Other hosts: tell the user the schedule has to live in a host that can run prompts on a timer, and give them the prompt.
+If the sentence has a schedule, create it in the host after the first run is approved. Claude Code: `/schedule` (a routine); a scheduled run has nobody to confirm spend, which is why the prompt stays on writes that cost no credits. Claude.ai and Claude desktop: a scheduled task. ChatGPT: a scheduled task. Other hosts: tell the user the schedule has to live in a host that can run prompts on a timer, and give them the prompt.
 
 The scheduled prompt must be self contained. Put in it: the workspace name, the target by name and id, the exact read and write calls, the source and how to fetch it, the content check from step 3, the rule that a failed check keeps the current text, and that each run ends with one line: date, source summary, old text, new text or "unchanged: reason". Tell the user the schedule runs under their account and role, changes nothing that costs credits, and stops when they delete the task or pause the campaign.
 

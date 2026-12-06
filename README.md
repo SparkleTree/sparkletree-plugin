@@ -1,6 +1,6 @@
 # SparkleTree plugin
 
-This plugin lets Claude and other AI assistants work in your SparkleTree workspace. It connects the assistant to the SparkleTree MCP server and teaches it how the workspace fits together: it adds and imports products, sets up your brand book and brand page, writes a campaign plan for your approval, generates and reviews variants, designs Squid creatives or picks a ready-made template, publishes to your brand page, website and screens, and reads back what performed. It asks before anything that spends credits, goes live or deletes, and everything runs under your own account and role.
+This plugin lets Claude and other AI assistants work in your SparkleTree workspace. It connects the assistant to the SparkleTree MCP server and teaches it how the workspace fits together: it adds, imports, edits and deletes products, uploads local or remote files, sets up your brand book, brand page and brand site, writes a campaign plan for your approval, generates and reviews variants, designs Squid creatives or picks a ready-made template, renders videos, proposes social post schedules, publishes to your brand page, website and screens, helps install and configure the SparkleTree web SDK in your codebase, and reads back what performed. It asks before anything that spends credits, goes live, deletes, or installs packages and runs CLI commands, and everything runs under your own account and role.
 
 SparkleTree is a one-stop shop for building, managing and promoting your business online. It helps you establish your brand, create your web presence, improve how you appear in search and AI tools, and launch targeted marketing campaigns, all from one connected system. It then distributes those campaigns across every channel: websites and socials, digital signage and DOOH screens, kiosks, print and QR codes, and live streams, including NDI, with delivery across screen networks. More at https://sparkletree.io.
 
@@ -13,11 +13,7 @@ You need a SparkleTree workspace. Create one at https://app.sparkletree.io/sign-
 - "How did my campaigns perform in the last 7 days? Which variant is winning, and what one change would you make?"
 - "Give the ad in my spring campaign its own design that matches my website, and show me a preview before it goes live."
 - "Change the opening hours on my brand page to 8 to 18 on weekdays and show me the draft before it goes live."
-- "Each morning at 6, scan the internet for the day's dominant meme and rewrite the hero body of my Aurora Lamp campaign to make a joke about it. Show me the first one before it goes live." (`/sparkletree:adapt` does this; the schedule runs in your host, the change is a free write, and every run reports old versus new.)
-
-<!-- SCREENSHOT PLACEHOLDER 1: assets/listing/inspector-campaign-list.png. The campaign inspector rendering a query_campaigns list in Claude.ai (status badges, paging). Capture from a real session; do not fabricate. -->
-
-<!-- SCREENSHOT PLACEHOLDER 2: assets/listing/inspector-generation.png. The inspector's generation-status view after generate_campaign, with variant previews. Capture from a real session; do not fabricate. -->
+- "Each morning at 6, scan the internet for the day's dominant meme and rewrite the hero body of my Aurora Lamp campaign to make a joke about it. Show me the first one before it goes live." (`/sparkletree:adapt` does this; the schedule runs in your host, the change costs no credits, and every run reports old versus new.)
 
 ## Install
 
@@ -30,7 +26,7 @@ You need a SparkleTree workspace. Create one at https://app.sparkletree.io/sign-
 
 The full GitLab URL is required; the `owner/repo` shorthand only resolves GitHub. Then `/mcp`, choose sparkletree, and sign in with your SparkleTree account in the browser. Run `/sparkletree:setup` for a guided first half hour.
 
-To try it without installing: `claude --plugin-dir ./sparkletree-plugin` from a clone.
+To try it without installing: `claude --plugin-dir .` from inside a clone.
 
 ### Claude.ai and Claude desktop (plugin)
 
@@ -72,8 +68,10 @@ Point the client at `https://app.sparkletree.io/api/mcp` over streamable HTTP. A
 ## What the plugin runs, sends and fetches
 
 - Tool calls go to `https://app.sparkletree.io/api/mcp` and run as you, in one workspace, with your role.
-- To upload a local file over 1 MB, the `products` and `brand` skills have the model run one `curl` command that is written out in the skill. It sends only the file you named, to the upload address the server gave. A command the server returns is never run.
-- Nothing else. The plugin has no hooks and no telemetry, runs no scripts on your machine and makes no network calls of its own.
+- To upload a local file over 1 MB (1 MiB on a brand site), the `products` and `brand` skills have the model run one `curl` command that is written out in the skill. It sends only the file you named, to the `https://` upload address the server gave. A command the server returns is never run.
+- When you ask to integrate the React or Next.js SDK (`surfaces-and-embed`), the skill asks before installing `@sparkletree/core` and `@sparkletree/react` with your package manager or running `@sparkletree/cli` commands (`docs`, `init`, `add`, `upgrade`, `doctor`, `dev`, `results`) in your project. Signing in with `@sparkletree/cli login` stays your own step.
+- When you ask to import brand copy from a website (`brand`), fetch an external source for a scheduled update (`adapt`) or verify a published URL (`launch-campaign`), the skill uses the host's own web fetch or search tool if available.
+- The plugin itself has no hooks, no agents, no bundled scripts and no telemetry, and makes no background network calls on its own.
 
 ## Who pays for what
 
@@ -81,7 +79,7 @@ Point the client at `https://app.sparkletree.io/api/mcp` over streamable HTTP. A
 - Credits, from the workspace's monthly pool that the dashboard also uses: `generate_campaign` (both modes) counts against the workspace's campaign generation quota, and the credits for each AI image are set aside when the call is accepted; with too few credits nothing starts.
 - Paid AI inference on the workspace's behalf: `manage_products` `import_from_url` (which also fetches the page from the open web) and `manage_campaigns` `generate_playbook`.
 - Daily render limits, not credits: `render_video` modes video, campaign and still render on SparkleTree's video service within a daily per-workspace limit.
-- Sandbox allowances: `render_video` `mode: squid` records a design in a sandbox (20 per workspace per day, not on Starter); `manage_brand` `render_check` loads a brand page version in a sandbox (20 per workspace per day).
+- Sandbox allowances: `render_video` `mode: squid` records a design in a sandbox (100 a day, 300 a week and 1,000 a month per workspace, not on Starter); `manage_brand` `render_check` loads a brand page version in a sandbox (20 per workspace per day).
 - Quota: products, campaigns (`duplicate` included) and surfaces count against the plan's limits.
 
 When credits, an allowance or quota run out, the action is blocked with `precondition_failed` and published campaigns keep serving. The plugin itself is free and MIT licensed.
@@ -104,7 +102,7 @@ Tool calls run as you, in one workspace, with your role. Removing the connector 
 
 ```
 claude plugin validate --strict .
-claude plugin validate --strict .claude-plugin/plugin.json
+claude plugin validate --profile directory --strict .claude-plugin/plugin.json
 claude plugin validate --strict skills
 claude --plugin-dir .
 claude plugin eval . --allow-tools Skill
@@ -135,12 +133,12 @@ Releasing:
 2. Run the same checks CI runs, as that README describes.
 3. Commit and push. On `main`, CI tags the commit `plugin-v<version>`, and the publish job tags `server-v<version>` once the registry lists that version.
 
-What CI enforces on every push (`ci-validate.sh`, `ci-check-bump.sh`):
+What CI enforces on every push:
 
 - Only Markdown, text, JSON, YAML and image files (plus `LICENSE` and `.gitignore`), no `agents/`, and skill frontmatter of `name` and `description` only. Anthropic's directory refuses anything else from an organization that is not Verified.
 
 - The three plugin manifests agree, and `CHANGELOG.md` has a section for that version and mentions the current `server.json` version.
-- A change under `skills/`, `hooks/`, `assets/`, to `.mcp.json`, or to any of the three plugin manifests or the marketplace file without a plugin bump fails. A manifest change that only moves its version is the bump itself and passes. Neither version may go backwards.
+- A change under `skills/`, to `.mcp.json`, or to any of the three plugin manifests or the marketplace file without a plugin bump fails. A manifest change that only moves its version is the bump itself and passes. Neither version may go backwards.
 - On `main`, the registry publish reads `server.json` only. It skips when the registry already lists that version, and refuses when the version was published before or is lower than the registry's latest. A plugin-only release is therefore a no-op for the registry.
 
 Tagging pushes with the job's own token, so there is no token to create or rotate. It needs one project setting: Settings, CI/CD, Job token permissions, "Allow Git push requests to the repository". Without it the tag job fails and says so.

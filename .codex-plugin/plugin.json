@@ -1,7 +1,7 @@
 {
   "name": "sparkletree",
-  "version": "0.7.13",
-  "description": "Work in your SparkleTree workspace from your AI. It reads and changes your brand book, brand page and brand site, products and their images, campaigns, variants and Squid designs, screens and surfaces, videos and social post schedules: it creates, edits, publishes, deploys and deletes, uploads files, starts generations and renders that use credits or daily limits, and reads analytics. It asks before anything that goes live, spends credits or deletes.",
+  "version": "0.7.14",
+  "description": "Work in your SparkleTree workspace from your AI. It reads and changes your brand book, brand page and brand site, products and images, campaigns, variants and Squid designs, screens and surfaces, videos and social post schedules: it creates, edits, publishes, deploys and deletes, uploads local files, runs credit or daily-limit generations and renders, reads analytics, and sets up the web SDK in your codebase. It asks before live changes, spend, deletes or local package installs.",
   "author": {
     "name": "SparkleTree",
     "email": "support@sparkletree.io",
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "SparkleTree",
     "shortDescription": "Read and change your SparkleTree workspace",
-    "longDescription": "Work in your SparkleTree workspace from your AI. It reads and changes your brand book, brand page and brand site, products and their images, campaigns, variants and Squid designs, screens and surfaces, videos and social post schedules: it creates, edits, publishes, deploys and deletes, uploads files, starts generations and renders that use credits or daily limits, and reads analytics. It asks before anything that goes live, spends credits or deletes.",
+    "longDescription": "Work in your SparkleTree workspace from your AI. It reads and changes your brand book, brand page and brand site, products and images, campaigns, variants and Squid designs, screens and surfaces, videos and social post schedules: it creates, edits, publishes, deploys and deletes, uploads local files, runs credit or daily-limit generations and renders, reads analytics, and sets up the web SDK in your codebase. It asks before live changes, spend, deletes or local package installs.",
     "developerName": "SparkleTree AB",
     "category": "Productivity",
     "capabilities": [
