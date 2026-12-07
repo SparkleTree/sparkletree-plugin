@@ -6,14 +6,14 @@ SparkleTree is a one-stop shop for building, managing and promoting your busines
 
 You need a SparkleTree workspace. Create one at https://app.sparkletree.io/sign-up; the connection cannot create it for you.
 
-## What you can ask
+## Plugin folders
 
-- "Show me what's in my SparkleTree workspace: which campaigns are live and what's my top performer this week?"
-- "Import the product at https://example.com/products/aurora-lamp and draft a campaign plan for it. Show me the plan before generating anything."
-- "How did my campaigns perform in the last 7 days? Which variant is winning, and what one change would you make?"
-- "Give the ad in my spring campaign its own design that matches my website, and show me a preview before it goes live."
-- "Change the opening hours on my brand page to 8 to 18 on weekdays and show me the draft before it goes live."
-- "Each morning at 6, scan the internet for the day's dominant meme and rewrite the hero body of my Aurora Lamp campaign to make a joke about it. Show me the first one before it goes live." (`/sparkletree:adapt` does this; the schedule runs in your host, the change costs no credits, and every run reports old versus new.)
+This repository holds one plugin folder per host, so each host reads only the manifest, MCP file shape and skills it expects:
+
+- [`plugins/claude/`](plugins/claude/README.md): the Claude plugin for Claude Code, Claude.ai, Claude desktop and Anthropic's plugin directory. Holds the Claude manifest, icon, `.mcp.json`, the 15 source skills, `README.md` and `LICENSE`. `.claude-plugin/marketplace.json` points here.
+- [`plugins/codex/`](plugins/codex/README.md): the Codex and ChatGPT plugin. Holds the portable `plugin.json` and `mcp.json`, the compatibility `.codex-plugin/plugin.json` and `.mcp.json`, the icon, generated provider-neutral `skills/`, `README.md` and `LICENSE`. `.agents/plugins/marketplace.json` points here, and the OpenAI plugin portal archive is built from this folder. Its `skills/` folder is generated from `plugins/claude/skills/` and is not edited by hand.
+
+Example prompts and the full table of skills and tools are in [plugins/claude/README.md](plugins/claude/README.md) (for Claude) and [plugins/codex/README.md](plugins/codex/README.md) (for Codex and ChatGPT).
 
 ## Install
 
@@ -26,11 +26,19 @@ You need a SparkleTree workspace. Create one at https://app.sparkletree.io/sign-
 
 The full GitLab URL is required; the `owner/repo` shorthand only resolves GitHub. Then `/mcp`, choose sparkletree, and sign in with your SparkleTree account in the browser. Run `/sparkletree:setup` for a guided first half hour.
 
-To try it without installing: `claude --plugin-dir .` from inside a clone.
+To try it without installing: `claude --plugin-dir plugins/claude` from inside a clone.
 
 ### Claude.ai and Claude desktop (plugin)
 
 Customize, Plugins, Add, Add marketplace, Add from a repository. Paste `https://gitlab.com/sparkletree/sparkletree-plugin.git`, choose the "Use" row that appears, and press Sync. The `sparkletree` plugin then shows under Browse for that marketplace; install it there. The MCP server inside the plugin asks you to sign in with your SparkleTree account on first use.
+
+### Codex
+
+```
+codex plugin marketplace add SparkleTree/sparkletree-plugin
+```
+
+This uses the GitHub mirror of this repository (https://github.com/SparkleTree/sparkletree-plugin). Then install it: run `codex plugin add sparkletree@sparkletree`, or open the Plugins directory and install `sparkletree` from that marketplace. Sign in with your SparkleTree account when prompted.
 
 ### Skills only, any agent that reads Agent Skills
 
@@ -55,15 +63,6 @@ Point the client at `https://app.sparkletree.io/api/mcp` over streamable HTTP. A
 ### Gemini CLI
 
 `gemini extensions install https://gitlab.com/sparkletree/sparkletree-plugin`. The manifest is `gemini-extension.json`.
-
-## What is in the plugin
-
-| Part | What it does |
-|---|---|
-| MCP server `sparkletree` | `https://app.sparkletree.io/api/mcp`, 17 tools: read tools for campaigns, products, stored files, surfaces, brand, analytics, video and social post schedules, and the matching write tools, which create, change, publish, deploy and delete, plus `generate_campaign`, `render_video` and `upload_asset`. Reads are marked read-only. Social posts are proposed as a schedule; a person approves it before anything is posted. |
-| Skill `sparkletree` | How to work in a workspace: read `mosaic://capabilities` first, read before write, confirm before publish, deploy, delete or credit spend, and which skill fits the request. |
-| Skills `launch-campaign`, `products`, `brand`, `squid-design`, `review-variants`, `analytics`, `status`, `video`, `surfaces-and-embed`, `adapt`, `agency-workspaces`, `troubleshoot-connection` | One job each: product URL or goal to a live link; products, photos and file uploads; brand book, voice, brand page and brand site; custom Squid designs, templates, design checks and design video; variant critique; results and reports; what is live and running; video renders from campaigns and templates; website, React SDK, screens and QR; a one-sentence live change, once or on a schedule; several client workspaces; connection problems. The model loads them when a request fits; you can also type `/sparkletree:<name>`. |
-| Commands `/sparkletree:setup`, `/sparkletree:launch` | Guided first half hour, and a launch from a product URL or a goal. Meant to be typed; the model may also load them when a request fits. |
 
 ## What the plugin runs, sends and fetches
 
@@ -102,9 +101,9 @@ Tool calls run as you, in one workspace, with your role. Removing the connector 
 
 ```
 claude plugin validate --strict .
-claude plugin validate --profile directory --strict .claude-plugin/plugin.json
-claude plugin validate --strict skills
-claude --plugin-dir .
+claude plugin validate --profile directory --strict plugins/claude/.claude-plugin/plugin.json
+claude plugin validate --strict plugins/claude/skills
+claude --plugin-dir plugins/claude
 claude plugin eval . --allow-tools Skill
 ```
 
@@ -112,37 +111,39 @@ Layout, tool-name notes and writing rules are in [ORIENTATION.md](ORIENTATION.md
 
 ## Versions
 
-Four files carry a version. They describe two different things, so they do not all match, and that is by design.
+Five files carry a version. They describe two different things, so they do not all match, and that is by design.
 
 | File | What it versions | Bump when |
 | --- | --- | --- |
-| `.claude-plugin/plugin.json` | The plugin package: skills and commands | Anything in this repo that a user of the plugin can notice |
-| `.codex-plugin/plugin.json` | The same package, for Codex and the OpenAI portal | Always together with the Claude manifest, same number |
+| `plugins/claude/.claude-plugin/plugin.json` | The Claude plugin package: skills and commands | Anything in this repo that a user of the plugin can notice |
+| `plugins/codex/plugin.json` | The same package, portable manifest for Codex and the OpenAI portal | Always together with the Claude manifest, same number |
+| `plugins/codex/.codex-plugin/plugin.json` | The same package, compatibility manifest for Codex | Always together with the Claude manifest, same number |
 | `gemini-extension.json` | The same package, for Gemini CLI | Always together with the Claude manifest, same number |
 | `server.json` | The hosted MCP server at `https://app.sparkletree.io/api/mcp`, as listed in the official MCP registry | Only when the server's tools, resources, auth or endpoint change |
 
 The rules:
 
-- The three plugin manifests are one version. They ship from the same commit and describe the same files, so they always carry the same number.
+- The four plugin manifests are one version. They ship from the same commit and describe the same package, so they always carry the same number.
 - `server.json` follows the server, not the plugin. The server lives in the SparkleTree monorepo, and its version there (`MCP_SERVER_VERSION`) and the one here must agree; the monorepo's `mcp-version-sync` job fails a merge request while they differ. A skill or docs change here never bumps it.
 - When a server change lands, both move: bump `server.json` to match the server, bump the plugin manifests because the skills that describe the tools changed, and name the registry version in the changelog entry (as 0.1.3 does for registry 1.0.2).
 
 Releasing:
 
-1. Bump the version with the maintainer tooling in the SparkleTree monorepo (`docs/plugin-submissions/plugin-ci/README.md` there says how). It rewrites the three manifests, or `server.json`, and opens a changelog stub. Fill in the stub.
-2. Run the same checks CI runs, as that README describes.
-3. Commit and push. On `main`, CI tags the commit `plugin-v<version>`, and the publish job tags `server-v<version>` once the registry lists that version.
+1. Bump the version with the maintainer tooling in the SparkleTree monorepo (`docs/plugin-submissions/plugin-ci/README.md` there says how). It rewrites the four plugin manifests, or `server.json`, and opens a changelog stub. Fill in the stub.
+2. If any file under `plugins/claude/skills/` changed, regenerate `plugins/codex/skills/` with the sync tool described in that same README.
+3. Run the same checks CI runs, as that README describes.
+4. Commit and push. On `main`, CI tags the commit `plugin-v<version>`, and the publish job tags `server-v<version>` once the registry lists that version.
 
 What CI enforces on every push:
 
 - Only Markdown, text, JSON, YAML and image files (plus `LICENSE` and `.gitignore`), no `agents/`, and skill frontmatter of `name` and `description` only. Anthropic's directory refuses anything else from an organization that is not Verified.
-
-- The three plugin manifests agree, and `CHANGELOG.md` has a section for that version and mentions the current `server.json` version.
-- A change under `skills/`, to `.mcp.json`, or to any of the three plugin manifests or the marketplace file without a plugin bump fails. A manifest change that only moves its version is the bump itself and passes. Neither version may go backwards.
+- `plugins/claude/` holds only `.claude-plugin/`, `.mcp.json`, `skills/`, `README.md` and `LICENSE`, its README has at least 40 words outside code blocks, and no file inside it contains `../`.
+- The four plugin manifests agree, the two Codex manifests agree and meet OpenAI's field limits, `plugins/codex/skills/` matches `plugins/claude/skills/` with no Claude-specific wording remaining, and `CHANGELOG.md` has a section for the plugin version and mentions the current `server.json` version.
+- A change under `plugins/`, `.claude-plugin/`, `.agents/`, `assets/` or to `gemini-extension.json` without a plugin bump fails. A manifest change that only moves its version is the bump itself and passes. Neither version may go backwards.
 - On `main`, the registry publish reads `server.json` only. It skips when the registry already lists that version, and refuses when the version was published before or is lower than the registry's latest. A plugin-only release is therefore a no-op for the registry.
 
 Tagging pushes with the job's own token, so there is no token to create or rotate. It needs one project setting: Settings, CI/CD, Job token permissions, "Allow Git push requests to the repository". Without it the tag job fails and says so.
 
 The CI definition and its scripts live in the SparkleTree monorepo; `.gitlab-ci.yml` here only includes it. The registry signing key is a protected CI variable on this project and appears in no file in this repository.
 
-Anthropic's plugin directory lists `main`: the same plugin and the same server (`https://app.sparkletree.io/api/mcp`) as every other install.
+Anthropic's plugin directory lists `main` with plugin path `plugins/claude`: the same server (`https://app.sparkletree.io/api/mcp`) as every other install.

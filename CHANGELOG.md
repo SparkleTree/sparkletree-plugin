@@ -2,6 +2,14 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.15
+
+- Split the repository into one plugin folder per host: `plugins/claude/` for Claude (Anthropic's plugin directory scans only this folder when submitted with plugin path `plugins/claude`) and `plugins/codex/` for Codex and OpenAI's plugin portal. Keeping repository-level files outside the scanned Claude folder prevents directory holds on non-plugin files, and lets the Codex folder carry its own manifest, MCP file shape and provider-neutral skills.
+- Moved the Claude manifest, icon, `.mcp.json` and `skills/` into `plugins/claude/` with a dedicated user-facing `README.md` and `LICENSE`, and pointed `.claude-plugin/marketplace.json` at `./plugins/claude`.
+- Moved the compatibility Codex manifest into `plugins/codex/.codex-plugin/plugin.json` with a matching `.mcp.json`, added the portable `plugins/codex/plugin.json` and `plugins/codex/mcp.json`, added `.agents/plugins/marketplace.json` pointing at `./plugins/codex`, and added `plugins/codex/README.md`, `LICENSE`, icon and generated provider-neutral skills (generated from `plugins/claude/skills/`).
+- Updated `README.md`, `ORIENTATION.md`, `evals/`, `gemini-extension.json`, `.gitignore` and `assets/listing/README.md` for the two-folder layout.
+- No skill, tool schema or server changed. Nothing here is for the OpenAI re-review or a Cursor release.
+
 ## 0.7.14
 
 - Full directory-policy audit across the repository ahead of a fresh submission (required to clear the sticky "scripts the validator couldn't follow" hold from 0.7.12).

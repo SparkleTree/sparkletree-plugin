@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sparkletree": {
+      "url": "https://app.sparkletree.io/api/mcp"
+    }
+  }
+}
