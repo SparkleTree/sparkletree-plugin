@@ -38,7 +38,7 @@ Add a custom connector (MCP server) with `https://app.sparkletree.io/api/mcp`, a
 | Skills `launch-campaign`, `products`, `brand`, `squid-design`, `review-variants`, `analytics`, `status`, `video`, `surfaces-and-embed`, `adapt`, `agency-workspaces`, `troubleshoot-connection` | One job each: product URL or goal to a live link; products, photos and file uploads; brand book, voice, brand page and brand site; custom Squid designs, templates, design checks and design video; variant critique; results and reports; what is live and running; video renders from campaigns and templates; website, React SDK, screens and QR; a one-sentence live change, once or on a schedule; several client workspaces; connection problems. The model loads them when a request fits; you can also ask for a skill by name. |
 | Skills `setup`, `launch` | Guided first half hour, and a launch from a product URL or a goal. |
 
-The `skills/` folder here is generated from the Claude plugin's skills and is not edited by hand.
+The `skills/` folder here is generated from the source skills in this repository and is not edited by hand.
 
 ## What the plugin runs, sends and fetches
 

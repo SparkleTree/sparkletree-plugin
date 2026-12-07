@@ -3,17 +3,7 @@
   "mcpServers": {
     "sparkletree": {
       "type": "streamable-http",
-      "url": "https://app.sparkletree.io/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://app.sparkletree.io/api/mcp"
     }
   }
 }

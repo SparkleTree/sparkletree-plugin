@@ -21,8 +21,6 @@
     "video",
     "signage"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./mcp.json",
   "extensions": {
     "com.openai": {
       "interface": {
