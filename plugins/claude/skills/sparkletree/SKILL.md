@@ -24,14 +24,14 @@ The MCP server is `https://app.sparkletree.io/api/mcp`. Every tool runs as the s
 | Website embed, React SDK, screens, kiosks, zones, QR | `surfaces-and-embed` |
 | Change live copy from one sentence, once or on a schedule | `adapt` |
 | Schedule social posts: plan a week of posts for a campaign on Facebook, Instagram or Bluesky | This skill, "Social post schedules" below |
-| Several client workspaces, API keys, call codes | `agency-workspaces` |
+| Several client workspaces | `agency-workspaces` |
 | 401, sign-in loops, missing tools, 429 | `troubleshoot-connection` |
 
 ## Before the first tool call
 
-1. Read the resource `mosaic://capabilities` if the host exposes MCP resources. It lists the tools and the recommended call order for product images, manual and AI campaigns, the brand page and Squid designs. Without resources, call `get_platform_info` `topic: "organization"`.
+1. Call `get_platform_info` `topic: "organization"`. The `mosaic://capabilities` resource, where the host exposes resources, lists the tools and prompts this connection serves; it is a catalogue to look things up in. The rules for working come from the skills in this plugin.
 2. Say which workspace you are in. `get_platform_info` `topic: "organization"` returns the name. Echo it before the first write.
-3. Server prompts (`campaign_brief`, titled Create Campaign Plan; `analytics_deep_dive`, `surface_network_planner`, `content_optimizer`, `platform_onboarding`) return step lists with exact calls on hosts that support prompts. The skills in this plugin teach the same flows everywhere else.
+3. Server prompts (`campaign_brief`, titled Create Campaign Plan; `analytics_deep_dive`, `surface_network_planner`, `content_optimizer`, `platform_onboarding`) are templates a person can pick in hosts that show prompts. The skills in this plugin carry the same flows and decide what you do.
 
 ## Read before write
 
@@ -43,6 +43,7 @@ Tools with `readOnlyHint: true` spend no credits and change nothing. Two `manage
 
 - Credit spend, paid inference or video renders: `generate_campaign` (both modes; the credits for its AI images are set aside when it starts), `render_video` modes video, campaign and still (daily render limit), `manage_products` `import_from_url`, `manage_campaigns` `generate_playbook`.
 - Daily sandbox or model allowances: `render_video` `mode: squid`, `manage_brand` `render_check`, and `manage_campaigns` `check_component` and `match_templates`.
+- Model calls with no credit charge: `manage_campaigns` `approve_market_copy` `operation: write_pending` (one per waiting version, at most 50).
 - Quota: `manage_products` create and imports, `manage_campaigns` `duplicate`, `manage_surfaces` `create_surface`.
 - Live changes and deletes: `manage_campaigns` publish, deploy, delete, delete_variant, update_deployment, `create_share_link`, `revoke_share_link`, `publish_component`, `revert_component`, `create_component` or `apply_template` with `publish: true`, and `update` to `status: "active"`; `update_variant` on a live campaign (saves republish immediately); `manage_brand` brand data writes (`update_*`, `set_logo`), `publish_page`, `revert_page`, `delete_page`, `delete_files`, and `create_page` or `edit_page` with `publish: true`; `manage_surfaces`; `manage_products` update and delete; `manage_social_schedule` `stop` and `skip_post`.
 
@@ -50,9 +51,9 @@ An agent proposes social posts and a person approves them. `manage_social_schedu
 
 Drafts need no extra yes beyond the user's request: `manage_brand` `create_page` and `edit_page` without `publish`, `create_version`, `put_files`, `create_file_upload`, and `manage_campaigns` `create_component` and `apply_template` without `publish`. Show the preview URL afterwards. The same holds for a proposed social schedule: `manage_social_schedule` `create`, `add_posts`, and `update_post` on a post that waits for approval. Show the dates, times, accounts and posts afterwards.
 
-State the exact call, the target by name and id, and who pays (the workspace's monthly credit pool or the daily allowance). Then wait. Nothing else asks for you: the yes in chat is the confirmation. `manage_brand` is annotated destructive, so some hosts also ask before every `manage_brand` call, drafts included. When the server refuses a call, its error names the reason and the remedy (see Errors below).
+State the exact call, the target by name and id, and who pays (the workspace's monthly credit pool or the daily allowance). Then wait. Nothing else asks for you: the yes in chat is the confirmation. `manage_brand` is annotated destructive, so some hosts also ask before every `manage_brand` call, drafts included. When the server refuses a call, its error names the reason (see Errors below).
 
-`upload_asset` only stores a file in the workspace (`from_url`, `from_data`, or `create_upload` then `complete_upload` for a local or large file). It needs no confirmation beyond the user having asked for the file to be used. `query_assets` lists what is already stored, so check it before uploading the same file again.
+`upload_asset` only stores a file in the workspace (`from_url` for a direct link, `from_data` for a small file up to 1 MB). It needs no confirmation beyond the user having asked for the file to be used. A larger local file goes in through the SparkleTree dashboard (https://app.sparkletree.io); then find it with `query_assets`. `query_assets` lists what is already stored, so check it before uploading the same file again.
 
 ## Social post schedules
 
@@ -75,12 +76,12 @@ List actions use cursor pagination: pass `page.nextCursor` back as `cursor`. Fol
 
 ## Errors
 
-Every error is `{error: {code, message, remedy, details}}`. Read the remedy before retrying.
+Every error is `{error: {code, message, remedy, details}}`. `remedy` explains the cause in plain words; pass it on to the user. What you do next comes from the table below.
 
 | Code | Meaning | Do |
 |---|---|---|
 | `invalid_input` | Wrong action or fields; `details.replacement` names a moved read action | Fix the call |
-| `precondition_failed` | Quota, credits (including too few image credits for a campaign, with `details.creditsNeeded` and `creditsRemaining`), a daily cap, a state rule, or a question for the user (`details.code: PRODUCT_EXISTS`) | Read `details` and the remedy; ask the user when the remedy says so; never retry blindly |
+| `precondition_failed` | Quota, credits (including too few image credits for a campaign, with `details.creditsNeeded` and `creditsRemaining`), a daily cap, a state rule, or a question for the user (`details.code: PRODUCT_EXISTS`) | Read `details`; tell the user what blocks the call and ask them how to go on; never retry blindly |
 | `forbidden` | The role or plan does not allow it | Tell the user who can do it |
 | `entitlement_required` | A plan feature (`details.feature`) | Tell the user; do not retry |
 | `not_configured` | The feature is switched off on this deployment (for example the Squid template library) | Say it is not available yet and offer the alternative; not a bug, do not retry |
@@ -88,15 +89,15 @@ Every error is `{error: {code, message, remedy, details}}`. Read the remedy befo
 | `analytics_window_too_large` | Range too long for the granularity | Narrow the range or coarsen the granularity |
 | `approval_required` | The step makes social posts go out or changes an approved post (`manage_social_schedule` `approve`, `retry_post`, `update_post` on an approved post), and that stays with a person | Tell the person the posts wait for their approval on the Agent page under Scheduled posts in SparkleTree; do not retry. The message also names the switch "Outside agents approve posts"; mention it only if the person asks how to let the agent approve |
 
-HTTP `401`: run the OAuth sign-in again (`troubleshoot-connection`). `429`: back off; the limit is 120 requests per minute per token. A signed-in user without a workspace creates one at https://app.sparkletree.io/sign-up.
+HTTP `401`: run the OAuth sign-in again (`troubleshoot-connection`). `429`: back off; the limit is 120 requests per minute per connection. A signed-in user without a workspace creates one at https://app.sparkletree.io/sign-up.
 
-## Profiles and call codes
+## Tools on this connection
 
-The bare URL serves the `external_default` profile (the 17 tools in `references/tools.md`). Other profiles are selected with `?profile=<call-code>`, where the call code is a secret the workspace operator hands out; profile names are rejected and fall back to a two-tool minimal profile. Profiles change visibility, not permission.
+The server address is `https://app.sparkletree.io/api/mcp`, with nothing added to it. It serves the 17 tools in `references/tools.md`.
 
-## Where the inspector appears
+## Where the cards appear
 
-On hosts that support MCP Apps (Claude.ai, Claude desktop, ChatGPT), `query_campaigns` and `generate_campaign` results render as an interactive campaign inspector. Claude Code and other terminal hosts get the same data as text.
+On hosts that support MCP Apps (Claude.ai, Claude desktop, ChatGPT), `query_campaigns` and `generate_campaign` results render as a campaign inspector card that only shows data. `manage_campaigns` results render as a receipt card; for `approve_for_social` with `propose: true` that card is a picker, and the person's own press on Approve there sets the mark. Claude Code and other terminal hosts get the same data as text.
 
 ## References
 

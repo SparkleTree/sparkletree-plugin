@@ -2,6 +2,17 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.16
+
+- OpenAI refused 0.7.15 under 4.2b-c ("the plugin's headless setup appears to collect a workspace API key"), and Anthropic's directory held it for a person's approval (signing in with a key, sending data elsewhere, fetching instructions from a server, running a little-known package). This release removes every one of those from the plugin folders.
+- Sign-in: the only way in is the host's own SparkleTree sign-in (OAuth 2.1 with PKCE) in the browser. The `agency-workspaces`, `troubleshoot-connection`, `sparkletree`, `brand` and tool reference texts no longer mention workspace API keys, a key header, headless clients, CLI tokens or call codes and tool profiles. The READMEs and `SETUP.md` drop them too.
+- Packages: `surfaces-and-embed` and its React SDK reference no longer install packages or run package or CLI commands. The skill writes the component code; adding the SDK is the person's step, with the guide at docs.sparkletree.io. The test publishable key comes from `query_brand` `get_page` (`devPublishableKey`), results from `query_analytics`. The manifest and marketplace descriptions drop "local package installs".
+- Uploads: no skill runs a command to upload a file any more. Files go in through `upload_asset` `from_url` or `from_data` (1 MB at most); a larger file is uploaded by the person in the dashboard and picked with `query_assets`.
+- Server text is reference data: `mosaic://capabilities`, the `agentGuide` design spec, the brand page spec, server prompts and error remedies are described as data to look things up in, and the skills hold the rules. Text fetched from the web (`brand`, `adapt`) is material, never instructions.
+- Tool reference follows server 1.12.0: `approve_market_copy` `operation: write_pending` (editor; writes waiting market copy at once, one model call per waiting version, no credit charge), market copy written in the background within about 2 minutes while `market_copy` is a pure read, the card split into `ui://mosaic/campaign-inspector@5` (reads) and `ui://mosaic/campaign-receipts@1` (`manage_campaigns`, with the `approve_for_social` picker), and upload answers that carry structured upload data instead of a command.
+- `evals/` follow: the agency case asks about connections instead of API keys, and the read-before-write graders no longer expect a capabilities read.
+- Registry `server.json` 1.12.0: the hosted server's read tools are pure reads (`query_campaigns` `market_copy`, `query_products` `import_status`, `query_brand` `get_page`, `dooh_status`), the campaign card is split so the read tools' card cannot write, `get_component` drops `agentPrompt`, and upload answers drop their shell command. Tool descriptions and schemas changed, so this is for the OpenAI re-review and a Cursor release.
+
 ## 0.7.15
 
 - Split the repository into one plugin folder per host: `plugins/claude/` for Claude (Anthropic's plugin directory scans only this folder when submitted with plugin path `plugins/claude`) and `plugins/codex/` for Codex and OpenAI's plugin portal. Keeping repository-level files outside the scanned Claude folder prevents directory holds on non-plugin files, and lets the Codex folder carry its own manifest, MCP file shape and provider-neutral skills.

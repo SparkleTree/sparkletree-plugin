@@ -16,23 +16,19 @@ An unauthenticated call to `https://app.sparkletree.io/api/mcp` returns `401` wi
 | Symptom | Cause | Fix |
 |---|---|---|
 | Tools are absent from the session | The host loaded before the server connected, or the connector was added mid-conversation | Start a new conversation. In Claude Code, `/mcp` shows the server state and offers authentication; `/reload-plugins` reloads plugin servers |
-| `401` on the first call | Not signed in, token expired or revoked | Complete the browser sign-in. In Claude Code, `/mcp`, pick sparkletree, authenticate. Elsewhere, remove and re-add the connector |
-| `401` mid-session | Token expired | Re-run the bootstrap (same as above). Spec-compliant clients recover on their own |
+| `401` on the first call | Not signed in, or the sign-in expired or was revoked | Complete the browser sign-in. In Claude Code, `/mcp`, pick sparkletree, authenticate. Elsewhere, remove and re-add the connector |
+| `401` mid-session | The sign-in expired | Re-run the bootstrap (same as above). Spec-compliant clients recover on their own |
 | Sign-in loop | A stale registration or cookie | Remove the connector, sign out of app.sparkletree.io in the browser, add the connector again |
 | "connection failed" right after a successful sign-in | The signed-in user has no workspace | Create one at https://app.sparkletree.io/sign-up (workspaces are created in onboarding), then reconnect |
-| `429` | 120 requests per minute per token | Back off exponentially; do not fan out polls |
-| `forbidden` with a remedy | The user's role does not allow the action | Read the remedy; ask an admin or editor |
+| `429` | 120 requests per minute per connection | Back off exponentially; do not fan out polls |
+| `forbidden` | The user's role does not allow the action | Tell the user which role can do it (the error names it); ask an admin or editor |
 | `precondition_failed` or `entitlement_required` | Quota, credits or plan feature | Tell the user; the action is blocked until the plan or quota changes. Published campaigns keep serving |
-| Tools present but the profile looks wrong | A `?profile=` value that is not a valid call code | Profile names are rejected; the connection falls back to the minimal profile. Use the bare URL or a real call code from the operator |
+| Only one or two tools appear | The connector URL is not the plain server address | Remove the connector and add it again with exactly `https://app.sparkletree.io/api/mcp` |
 
 ## Verify a fix
 
 `get_platform_info` `topic: "health"` needs no workspace; `topic: "organization"` proves the workspace binding. Both are free.
 
-## API keys
-
-Headless clients send `x-api-key` instead of OAuth. A `401` with a key means it was disabled or mistyped; keys are managed under Settings > API keys by an admin.
-
 ## Support
 
-support@sparkletree.io. Include the workspace name, the tool and action, the error code and the time. Never include the token or key. Documentation: https://docs.sparkletree.io/developers/agents/ and the connector setup page linked from there.
+support@sparkletree.io. Include the workspace name, the tool and action, the error code and the time. Never include sign-in details. For the person to read: setup help at https://docs.sparkletree.io/developers/agents/.

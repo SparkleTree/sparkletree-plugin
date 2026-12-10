@@ -20,7 +20,7 @@ The plugin already declares the server (`https://app.sparkletree.io/api/mcp`). A
 Run these and report in four lines:
 
 1. `get_platform_info` `topic: "organization"`: workspace name, plan, counts.
-2. Read `mosaic://capabilities` if resources are available, else `get_platform_info` `topic: "tool_profiles"`.
+2. `get_platform_info` `topic: "tool_profiles"`: which tools this connection serves.
 3. `query_products` `action: list` (limit 5) and `query_campaigns` `action: list` (limit 5).
 4. `query_brand` `action: get`: is the brand book filled?
 

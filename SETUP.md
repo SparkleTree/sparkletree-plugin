@@ -25,7 +25,7 @@ The plugin declares the MCP server. On the first session, run `/mcp`, choose spa
 
 ## 4. Orientation
 
-Run `/sparkletree:setup`. It confirms which workspace you are in, reads what exists (brand book, products, campaigns) and offers the next steps in order. Or paste the orientation prompt from https://docs.sparkletree.io/developers/agents/ and ask "What can you do in my workspace?"
+Run `/sparkletree:setup`. It confirms which workspace you are in, reads what exists (brand book, products, campaigns) and offers the next steps in order. Or ask "What can you do in my workspace?"
 
 ## 5. First campaign
 
@@ -44,11 +44,11 @@ Reads never ask. Two actions that change no campaign data still ask, because the
 - Tools missing: new session, then `/mcp`.
 - 401 or sign-in loop: `/mcp`, sparkletree, authenticate; or remove and re-add the connector.
 - "connection failed" after a successful sign-in: the account has no workspace yet; finish onboarding at https://app.sparkletree.io.
-- 429: 120 requests per minute per token; wait and retry.
+- 429: 120 requests per minute per connection; wait and retry.
 - Blocked with `precondition_failed` or `entitlement_required`: the workspace's quota, credits or plan blocks the action. Published campaigns keep serving.
 
-The troubleshoot-connection skill walks the same list with more detail. Support: support@sparkletree.io (workspace name, tool, error code, time; never the token).
+The troubleshoot-connection skill walks the same list with more detail. Support: support@sparkletree.io (workspace name, tool, error code, time; never sign-in details).
 
 ## Remove
 
-`/plugin uninstall sparkletree` removes the skills and server declaration. Revoke a hand-added connector in the client's settings. Disable API keys under Settings, API keys in the dashboard.
+`/plugin uninstall sparkletree` removes the skills and server declaration. Revoke a hand-added connector in the client's settings.

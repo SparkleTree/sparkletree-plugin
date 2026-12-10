@@ -1,6 +1,6 @@
 ---
 name: agency-workspaces
-description: SparkleTree operations across several client workspaces. One connection or API key per workspace, confirm the workspace before every batch, tool profiles and call codes, roles and revocation. Use when an agency or a headless agent manages more than one SparkleTree workspace, or asks about API keys, profiles, call codes or switching workspace.
+description: SparkleTree operations across several client workspaces. One signed-in connection per workspace, confirm the workspace before every batch, roles and revocation. Use when an agency manages more than one SparkleTree workspace, reports across clients, or asks about switching workspace.
 ---
 
 # Agency and multi-workspace operations
@@ -9,9 +9,8 @@ One MCP connection is bound to one workspace. There is no cross-workspace query 
 
 ## Connections
 
-- Interactive hosts: one connector entry per client workspace, each signed in as a user who belongs to that workspace. Name them by client.
-- Headless agents and scripts: one workspace API key per client, created by a human in the dashboard under Settings > API keys, sent as the `x-api-key` header to `https://app.sparkletree.io/api/mcp`. Keys carry workspace access; store them in a secrets manager, never in a repo. Disable a key the day its automation retires.
-- CLI tokens exist for the sparkletree CLI; the same scoping applies.
+- One connector entry per client workspace, each signed in through the host's own SparkleTree sign-in as a user who belongs to that workspace. Name them by client.
+- The sign-in happens in the browser, between the person and SparkleTree; nothing about it passes through the chat.
 
 ## Scope check, every batch
 
@@ -25,11 +24,7 @@ Never infer the workspace from memory or from the campaign names you saw earlier
 
 ## Roles
 
-Connections inherit the signed-in user's role: admin, editor, member or viewer. A reporting connection should belong to a viewer; a publishing connection to a member or editor (surfaces need editor); brand writes and publishing Squid designs need an admin. API keys act as a member, so they cannot write the brand book. Demoting or removing the user cuts every connection they made.
-
-## Profiles and call codes
-
-The bare URL serves `external_default`. Narrower profiles (analytics_read, campaign_ops, video_ops and others) are selected with `?profile=<call-code>`; the call code is a secret provisioned by the workspace operator, not the profile name. Profile names are rejected and fall back to a two-tool discovery profile (`get_platform_info` only, in practice). `?call_code=` works as an alias for `?profile=`. Profiles change which tools are visible, never what the user may do. Use a narrow profile for a single-job agent so the tool list stays small and accidents stay impossible. Discover the live list with `get_platform_info` `topic: "tool_profiles"`.
+Connections inherit the signed-in user's role: admin, editor, member or viewer. A reporting connection should belong to a viewer; a publishing connection to a member or editor (surfaces need editor); brand writes and publishing Squid designs need an admin. Demoting or removing the user cuts every connection they made.
 
 ## Cross-client reporting
 
@@ -37,8 +32,8 @@ Run the digest (the `analytics` skill, or the `sparkletree` skill plus `query_an
 
 ## Revocation
 
-OAuth: remove the connector in the client; access ends at the next call. API keys: disable in Settings > API keys (admin, immediate). Users: change the role or remove the member.
+Remove the connector in the client; access ends at the next call. A workspace admin can also change the user's role or remove the member in SparkleTree.
 
 ## Rate limits
 
-120 requests per minute per token. Fan-out across workspaces means separate tokens and separate budgets; a `429` on one connection does not affect another. Back off exponentially on `429`.
+120 requests per minute per connection. Fan-out across workspaces means separate connections and separate budgets; a `429` on one connection does not affect another. Back off exponentially on `429`.

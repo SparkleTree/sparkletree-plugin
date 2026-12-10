@@ -4,7 +4,7 @@ You are in the SparkleTree plugin repository. It packages skills and one remote 
 
 ## If you are here to use SparkleTree
 
-Read `plugins/claude/skills/sparkletree/SKILL.md` first. It carries the rules that every other skill assumes: read `mosaic://capabilities`, read before write, confirm before publish, deploy, delete or credit spend. `plugins/claude/skills/sparkletree/references/tools.md` is the tool table.
+Read `plugins/claude/skills/sparkletree/SKILL.md` first. It carries the rules that every other skill assumes: say which workspace you are in, read before write, confirm before publish, deploy, delete or credit spend. `plugins/claude/skills/sparkletree/references/tools.md` is the tool table.
 
 ## If you are here to change the plugin
 

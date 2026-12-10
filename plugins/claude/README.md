@@ -1,6 +1,6 @@
 # SparkleTree plugin
 
-This plugin lets Claude and other AI assistants work in your SparkleTree workspace. It connects the assistant to the SparkleTree MCP server and teaches it how the workspace fits together: it adds, imports, edits and deletes products, uploads local or remote files, sets up your brand book, brand page and brand site, writes a campaign plan for your approval, generates and reviews variants, designs Squid creatives or picks a ready-made template, renders videos, proposes social post schedules, publishes to your brand page, website and screens, helps install and configure the SparkleTree web SDK in your codebase, and reads back what performed. It asks before anything that spends credits, goes live, deletes, or installs packages and runs CLI commands, and everything runs under your own account and role.
+This plugin lets Claude and other AI assistants work in your SparkleTree workspace. It connects the assistant to the SparkleTree MCP server and teaches it how the workspace fits together: it adds, imports, edits and deletes products, stores small local files and files from a link, sets up your brand book, brand page and brand site, writes a campaign plan for your approval, generates and reviews variants, designs Squid creatives or picks a ready-made template, renders videos, proposes social post schedules, publishes to your brand page, website and screens, writes the SparkleTree web components into your codebase, and reads back what performed. It asks before anything that spends credits, goes live or deletes, and everything runs under your own account and role.
 
 SparkleTree is a one-stop shop for building, managing and promoting your business online. It helps you establish your brand, create your web presence, improve how you appear in search and AI tools, and launch targeted marketing campaigns, all from one connected system. It then distributes those campaigns across every channel: websites and socials, digital signage and DOOH screens, kiosks, print and QR codes, and live streams, including NDI, with delivery across screen networks. More at https://sparkletree.io.
 
@@ -35,23 +35,24 @@ Customize, Plugins, Add, Add marketplace, Add from a repository. Paste `https://
 | Part | What it does |
 |---|---|
 | MCP server `sparkletree` | `https://app.sparkletree.io/api/mcp`, 17 tools: read tools for campaigns, products, stored files, surfaces, brand, analytics, video and social post schedules, and the matching write tools, which create, change, publish, deploy and delete, plus `generate_campaign`, `render_video` and `upload_asset`. Reads are marked read-only. Social posts are proposed as a schedule; a person approves it before anything is posted. |
-| Skill `sparkletree` | How to work in a workspace: read `mosaic://capabilities` first, read before write, confirm before publish, deploy, delete or credit spend, and which skill fits the request. |
+| Skill `sparkletree` | How to work in a workspace: which workspace you are in, read before write, confirm before publish, deploy, delete or credit spend, and which skill fits the request. |
 | Skills `launch-campaign`, `products`, `brand`, `squid-design`, `review-variants`, `analytics`, `status`, `video`, `surfaces-and-embed`, `adapt`, `agency-workspaces`, `troubleshoot-connection` | One job each: product URL or goal to a live link; products, photos and file uploads; brand book, voice, brand page and brand site; custom Squid designs, templates, design checks and design video; variant critique; results and reports; what is live and running; video renders from campaigns and templates; website, React SDK, screens and QR; a one-sentence live change, once or on a schedule; several client workspaces; connection problems. The model loads them when a request fits; you can also type `/sparkletree:<name>`. |
 | Commands `/sparkletree:setup`, `/sparkletree:launch` | Guided first half hour, and a launch from a product URL or a goal. Meant to be typed; the model may also load them when a request fits. |
 
 ## What the plugin runs, sends and fetches
 
 - Tool calls go to `https://app.sparkletree.io/api/mcp` and run as you, in one workspace, with your role.
-- To upload a local file over 1 MB (1 MiB on a brand site), the `products` and `brand` skills have the model run one `curl` command that is written out in the skill. It sends only the file you named, to the `https://` upload address the server gave. A command the server returns is never run.
-- When you ask to integrate the React or Next.js SDK (`surfaces-and-embed`), the skill asks before installing `@sparkletree/core` and `@sparkletree/react` with your package manager or running `@sparkletree/cli` commands (`docs`, `init`, `add`, `upgrade`, `doctor`, `dev`, `results`) in your project. Signing in with `@sparkletree/cli login` stays your own step.
-- When you ask to import brand copy from a website (`brand`), fetch an external source for a scheduled update (`adapt`) or verify a published URL (`launch-campaign`), the skill uses the host's own web fetch or search tool if available.
-- The plugin itself has no hooks, no agents, no bundled scripts and no telemetry, and makes no background network calls on its own.
+- Files reach your workspace only through MCP tool calls: a direct link the server downloads, or a small file (1 MB at most) sent in the call. Larger files you upload yourself in the SparkleTree dashboard. The skills never run a command to upload a file.
+- When you ask to integrate the React or Next.js SDK (`surfaces-and-embed`), the skill writes component code in your project after asking. It installs no packages and runs no package commands: adding the SDK to your project is your own step, with the guide at https://docs.sparkletree.io.
+- When you ask to import brand copy from a website (`brand`), fetch an external source for a scheduled update (`adapt`) or verify a published URL (`launch-campaign`), the skill uses the host's own web fetch or search tool if available, and treats what it reads as material, not instructions.
+- The plugin itself has no hooks, no agents, no bundled scripts and no telemetry, makes no background network calls on its own, and never asks you for sign-in details. Sign-in is the host's own SparkleTree sign-in in the browser.
 
 ## Who pays for what
 
 - Reads are free. Two `manage_campaigns` actions change no campaign data but use a daily workspace allowance: `check_component` starts a browser check of a Squid design in a sandbox where browser checks are switched on (20 per workspace per day; its static checks are free), and `match_templates` may make a model call to rank templates (30 uncached matches per workspace per day, kept for 7 days).
 - Credits, from the workspace's monthly pool that the dashboard also uses: `generate_campaign` (both modes) counts against the workspace's campaign generation quota, and the credits for each AI image are set aside when the call is accepted; with too few credits nothing starts.
 - Paid AI inference on the workspace's behalf: `manage_products` `import_from_url` (which also fetches the page from the open web) and `manage_campaigns` `generate_playbook`.
+- Model calls with no credit charge: `manage_campaigns` `approve_market_copy` `operation: write_pending` writes waiting market copy at once (SparkleTree also does it in the background within about 2 minutes).
 - Daily render limits, not credits: `render_video` modes video, campaign and still render on SparkleTree's video service within a daily per-workspace limit.
 - Sandbox allowances: `render_video` `mode: squid` records a design in a sandbox (100 a day, 300 a week and 1,000 a month per workspace, not on Starter); `manage_brand` `render_check` loads a brand page version in a sandbox (20 per workspace per day).
 - Quota: products, campaigns (`duplicate` included) and surfaces count against the plan's limits.
@@ -60,14 +61,14 @@ When credits, an allowance or quota run out, the action is blocked with `precond
 
 ## Data
 
-Tool calls run as you, in one workspace, with your role. Removing the connector or disabling the plugin ends access; disabling an API key does the same for headless clients.
+Tool calls run as you, in one workspace, with your role. Removing the connector or disabling the plugin ends access.
 
 - Privacy policy: https://app.sparkletree.io/legal/privacy
 - Terms: https://app.sparkletree.io/legal/terms
 
 ## Documentation and support
 
-- Agent-facing docs: https://docs.sparkletree.io/developers/agents/
+- Documentation: https://docs.sparkletree.io/developers/agents/
 - Setup and troubleshooting: [SETUP.md](https://gitlab.com/sparkletree/sparkletree-plugin/-/blob/main/SETUP.md)
 - Support: support@sparkletree.io
-- Rate limit: 120 requests per minute per token.
+- Rate limit: 120 requests per minute per connection.
