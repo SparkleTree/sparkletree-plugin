@@ -1,5 +1,5 @@
 ---
-name: squid-templates
+name: campaign-templates
 runs: 2
 max_turns: 6
 tags: [skill]

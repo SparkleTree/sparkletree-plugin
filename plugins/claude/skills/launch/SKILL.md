@@ -1,6 +1,6 @@
 ---
 name: launch
-description: Launch a SparkleTree campaign end to end from a product URL or a goal. Plan for approval, generate, review, publish, live link.
+description: Shortcut for launch-campaign. Start with a product URL or a goal and review the plan before generation.
 ---
 
 Run the `sparkletree:launch-campaign` skill for: $ARGUMENTS

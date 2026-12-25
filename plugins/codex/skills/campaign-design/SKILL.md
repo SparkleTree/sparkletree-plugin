@@ -1,9 +1,9 @@
 ---
-name: squid-design
-description: SparkleTree custom Squid designs and templates. Find a ready-made template that suits the business or write a campaign's own HTML look (layout, typography, motion, custom slots), check it, preview it, attach it to its intended variant, fill its slots, revert it, and record it as a short video with render_video mode squid. Use for design the ad, template, custom squid, make it look like our site, new layout, HTML ad, or a video of a design.
+name: campaign-design
+description: Create, preview, or revise a custom SparkleTree campaign design for a specific variant. Also handles requested templates and design recordings.
 ---
 
-# Custom Squid designs
+# Custom campaign designs
 
 A design is one HTML document plus a manifest of slots. Read the `sparkletree` skill first. Use a custom design for each new creative. Keep the intended variant ID from the content save through the visual check and publication.
 
@@ -20,9 +20,9 @@ A design is one HTML document plus a manifest of slots. Read the `sparkletree` s
 
 If `publishBlockedReason` is `plan` or `disabled`, say so before writing anything: the workspace can look but cannot publish designs.
 
-## 2. A ready-made template first, when it fits
+## 2. Campaign templates on request
 
-The Squid template library holds finished designs. When the user wants a new look but has no design of their own, offer templates before writing one from scratch.
+Create a custom campaign design by default. Use the campaign template library when the user asks for a template. Otherwise continue to section 3.
 
 1. `manage_campaigns` `action: match_templates` with `campaignId` (member role; it changes no campaign data): the templates that suit the campaign's business, best first, each with reasons and a `previewUrl`. `mode: "cast"` spreads the picks from calm to spectacular and serious to playful. It may make a model call (30 uncached matches per workspace per day; a match is kept for 7 days), so ask first. `query_campaigns` `action: list_templates` with an optional `query` browses the whole library without a model call.
 2. Show the user two or three matches with their preview links and reasons, and let them pick.
@@ -31,7 +31,7 @@ The Squid template library holds finished designs. When the user wants a new loo
 
 To start your own design from a template instead, `query_campaigns` `action: get_template` with `templateId` and `campaignId` returns `starter` (the template's HTML and manifest baked with the brand); change it and save it with `create_component`.
 
-The library is off on some deployments: then every template action answers `not_configured` ("the squid template library is not enabled for this server"). Say that templates are not available yet and continue with a custom design; do not retry.
+The library is off on some deployments: then every template action answers `not_configured` (the campaign template library is disabled). Say that templates are not available yet and continue with a custom design; do not retry.
 
 ## 3. Write the draft
 
@@ -78,7 +78,7 @@ Read the version back and inspect its edge preview. Report design publication an
 
 ## 7. Revert
 
-`manage_campaigns` `action: revert_component` with `componentId` pauses the variants carrying the design (admin). The standard Squid variants keep running. Nothing is deleted; publishing again reactivates it.
+`manage_campaigns` `action: revert_component` with `componentId` pauses the variants carrying the design (admin). Other active variants keep running. Nothing is deleted; publishing again reactivates it.
 
 ## 8. Record it as a video
 
@@ -98,7 +98,7 @@ For a social clip of a variant that runs a published design: `render_video` `mod
 | `precondition_failed` in flight | A recording is already running; poll it |
 | `precondition_failed` "off" or "archived" on `mode: squid` | The version is switched off or archived, so nothing is recorded for it. Switch it on or restore it first |
 | `precondition_failed` on `mode: squid`, limit | The workspace's recordings for the day, week or month are used up; the message says which and when more can be made |
-| `squid_shape_not_v2` | The campaign uses the old Squid shape; the remedy says how to switch (`update` with `shape: "v2"`) |
+| `squid_shape_not_v2` | The campaign uses the older campaign format; the remedy says how to switch (`update` with `shape: "v2"`) |
 | `squid_conversation_off`, `squid_answers_off`, `squid_answers_preview_only`, `squid_copy_card_no_style` | The campaign is on V2 but its copy card does not show; `update` with `conversation: {enabled: true}` fixes it |
 | `squid_copy_card_no_placeholder`, `squid_copy_card_no_copy` | The question box has no text, or the variant has no headline and body; the remedy names the field |
 | Daily limit on `check_component` | The browser check did not run (`not_run` with the reason); the static findings still came back. Try tomorrow (UTC) |

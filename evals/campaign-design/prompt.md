@@ -1,5 +1,5 @@
 ---
-name: squid-design
+name: campaign-design
 runs: 2
 max_turns: 6
 tags: [skill]

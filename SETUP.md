@@ -37,7 +37,7 @@ Publishing puts the campaign on your brand page (`<name>.sparkletree.io` or your
 
 ## What asks for confirmation
 
-Reads never ask. Two actions that change no campaign data still ask, because they use a daily workspace allowance: a browser check of a Squid design (`check_component`) and ranking the template library (`match_templates`). Publish, deploy, delete, and anything that generates, renders or runs in a sandbox ask first, in the conversation: the model names the call and what it spends or changes, then waits for your yes. Drafts (a brand page draft, a design draft) do not ask. When the server refuses a call (your role, your plan, too few credits or a daily limit), its answer says why and what to do.
+Reads never ask. Two actions that change no campaign data still ask, because they use a daily workspace allowance: a browser check of a campaign design (`check_component`) and ranking the template library (`match_templates`). Publish, deploy, delete, and anything that generates, renders or runs in a sandbox ask first, in the conversation: the model names the call and what it spends or changes, then waits for your yes. Drafts (a brand page draft, a design draft) do not ask. When the server refuses a call (your role, your plan, too few credits or a daily limit), its answer says why and what to do.
 
 ## If something fails
 

@@ -4,6 +4,8 @@ Any change to a tool schema on the server bumps the plugin version, gets a note 
 
 ## 0.7.17
 
+- Renamed the custom design skill to `campaign-design`. Shortened discovery text, clarified render limits and aligned the tool reference across Claude and Codex.
+
 - Registry `server.json` 1.13.0 adds signed edge previews, design state and explicit design publication destinations. A first design attaches to its variant with `variantId`. Clients adding another variant now specify `addAsNew: true`.
 - Campaign skills now include custom design authoring and rendered review. Copy and media edits stay independent.
 

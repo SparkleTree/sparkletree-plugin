@@ -1,6 +1,6 @@
 ---
 name: products
-description: SparkleTree products and product images. Add, import, edit or delete products; upload a photo or video file into the workspace with upload_asset, or find one already stored with query_assets; manage a product's image gallery; import a CSV catalogue; handle the "product already exists" answer. Use for add a product, import from my shop, upload this image, product photos, change a price, or when a campaign needs a product that does not exist yet.
+description: Manage SparkleTree catalog items, prices, photos and videos. Import products from a URL or CSV and resolve duplicates.
 ---
 
 # Products and images

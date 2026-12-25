@@ -1,6 +1,6 @@
 ---
 name: launch-campaign
-description: SparkleTree campaign launch from a product URL or a goal. Import or pick the product, write the campaign plan, get approval, generate variants, poll, review, publish and deploy to a surface, then hand back the live link. Use when the user says launch, new campaign, get this live, campaign for, promote, angle, or pastes a product URL with a marketing goal.
+description: Plan and launch a SparkleTree campaign from a goal or product link. Covers variants, creative review, approval, publication and deployment.
 ---
 
 # Launch a campaign
@@ -33,11 +33,11 @@ If generation fails, tell the user the error and its remedy in plain words. `mod
 
 For each intended variant, read `query_campaigns` with `action: variants`. Keep the ID of each version. For manual creation use `create_variant` once per intended version for the content, with `isActive: false` when staging on a running campaign. A successful content save is sufficient for a content-only request.
 
-For a new creative, follow the `squid-design` skill to author and check a custom design for that ID. Review the rendered result before recommending launch. An editor draft belongs in the editor. Leave publication, activation and deployment pending until the user approves them.
+For a new creative, follow the `campaign-design` skill to author and check a custom design for that ID. Review the rendered result before recommending launch. An editor draft belongs in the editor. Leave publication, activation and deployment pending until the user approves them.
 
 `query_campaigns` `action: variants` on the new campaign. Run the `review-variants` skill on them. Present the findings as a diff-style list. Apply approved edits with `manage_campaigns` `action: update_variant`. Saves republish automatically.
 
-A generated campaign already carries its conversational playbook (the chat opening, product facts, FAQs and question chips the Squid answers with). A campaign made by hand with `manage_campaigns` `action: create` needs its chat set up at creation: pass `conversation` with `enabled`, `inputPlaceholder`, `suggestedQuestions` and `productFacts` (or `faqs`), or `autoSetup: true` to have the platform write them at activation, or `conversation: {enabled: false}` for no chat. A create with neither is refused. Activation refuses a campaign whose chat is still not set up and lists what is missing in `details.missing`. `manage_campaigns` `action: generate_playbook` with the `campaignId` writes or rewrites the playbook on demand after product or variant edits. `autoSetup` and `generate_playbook` run paid inference; confirm first.
+A generated campaign already carries its conversational playbook (the chat opening, product facts, FAQs and question chips the campaign uses to answer visitors). A campaign made by hand with `manage_campaigns` `action: create` needs its chat set up at creation: pass `conversation` with `enabled`, `inputPlaceholder`, `suggestedQuestions` and `productFacts` (or `faqs`), or `autoSetup: true` to have the platform write them at activation, or `conversation: {enabled: false}` for no chat. A create with neither is refused. Activation refuses a campaign whose chat is still not set up and lists what is missing in `details.missing`. `manage_campaigns` `action: generate_playbook` with the `campaignId` writes or rewrites the playbook on demand after product or variant edits. `autoSetup` and `generate_playbook` run paid inference; confirm first.
 
 ## 5. Publish and deploy
 

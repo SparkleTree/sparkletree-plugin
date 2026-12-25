@@ -1,13 +1,13 @@
 ---
 name: review-variants
-description: SparkleTree variant review. Critique a campaign's variants against a fixed checklist (claim accuracy, voice, headline, CTA, chips, legal flags, copy accessibility, divergence) and turn each finding into an update_variant edit that waits for approval. Use after a generation completes, or for which variant is better, is this on brand, critique the copy, or review this Squid.
+description: Review SparkleTree variants for accuracy, brand voice, accessibility and distinct ideas. Propose copy changes for approval.
 ---
 
 # Review variants
 
 Read first: `query_campaigns` `action: get` with `include: ["variants", "products"]`, and `query_brand` `action: get` for voice and rules. If the campaign has traffic, `query_analytics` `action: cvg_dashboard` with the `campaignId` tells you what is winning; a variant with under a few hundred sessions is not yet evidence either way.
 
-For creative review, also read `query_campaigns` with `action: variants`. Record each `designState`. A content-only version still needs a design for a full creative request. Follow the `squid-design` skill. Inspect the signed edge preview on phone and wide layouts. Check poster cropping, text already embedded in artwork, overlapping headlines, playback, CTA and chat placement. A screenshot alone cannot verify playback. Report exactly what you inspected and what remains unverified.
+For creative review, also read `query_campaigns` with `action: variants`. Record each `designState`. A content-only version still needs a design for a full creative request. Follow the `campaign-design` skill. Inspect the signed edge preview on phone and wide layouts. Check poster cropping, text already embedded in artwork, overlapping headlines, playback, CTA and chat placement. A screenshot alone cannot verify playback. Report exactly what you inspected and what remains unverified.
 
 Then run the checklist in `references/checklist.md` on every active variant. Report per variant, in this order: verdict (keep, edit, retire), findings with the exact text quoted, proposed replacement text.
 

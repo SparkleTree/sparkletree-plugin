@@ -1,6 +1,6 @@
 # Live stream and commentary over a custom design
 
-A campaign can route a live stream to the places its Squid shows on, and turn live commentary on for that stream. A custom design says in its manifest where both go, under `capabilities` next to `chat`. This file holds the rules and gives three complete designs, one per placement. The design spec (`agentGuide` from `query_campaigns` `action: get_component`) lists the same fields for the campaign as data.
+A campaign can route a live stream to its campaign placements, and turn live commentary on for that stream. A custom design says in its manifest where both go, under `capabilities` next to `chat`. This file holds the rules and gives three complete designs, one per placement. The design spec (`agentGuide` from `query_campaigns` `action: get_component`) lists the same fields for the campaign as data.
 
 ## The two fields
 

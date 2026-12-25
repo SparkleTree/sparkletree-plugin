@@ -1,6 +1,6 @@
 ---
 name: status
-description: SparkleTree workspace status in under ten lines, reads only. Which workspace this session is bound to, server health, live and in-review campaigns, running generations and renders, products and surfaces. Use for what is live, what is running, is my generation done, SparkleTree status, or at the start of a session.
+description: Check the connected SparkleTree workspace, live campaigns, and pending generation or video jobs. Read-only.
 ---
 
 Report the state of the connected SparkleTree workspace using reads only. No writes, no credit spend.

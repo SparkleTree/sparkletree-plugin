@@ -3,9 +3,9 @@
 - Workspace: one organisation's account. Every MCP connection is bound to one workspace.
 - Campaign: the unit you generate, publish and measure. Has a goal, products, variants and deployments. Status: generating, review, active, paused, ended, failed.
 - Variant: one creative inside a campaign. Adaptive CVG picks among active variants.
-- Squid: the conversational ad a campaign renders. Parts: kicker, headline, body, CTA pill, up to six chips, chat.
-- Design: a custom HTML look for a Squid, authored by an agent or a person, with a manifest of slots (headline, CTA, custom text, lists, images). A first design can attach to an existing variant. Only an intentional Add as new requests a separate variant for testing.
-- Template: a ready-made design from the Squid template library. Applying one stores it as the campaign's design, baked with the brand book; claim slots such as price or offer stay empty until filled with real facts.
+- Campaign ad: the version a visitor sees. It can include an offer, a call to action, suggested questions and chat.
+- Campaign component: the HTML and manifest that define a custom campaign design and its content slots. A first design can attach to an existing variant. Only an intentional Add as new requests a separate variant for testing.
+- Campaign template: a ready-made starting point for a design. Applying one stores it as the campaign's design, baked with the brand book; claim slots such as price or offer stay empty until filled with real facts.
 - Slots: the named fields a design fills; custom slot values live in the variant's `contentStructure.squidSlots`.
 - Chips: suggested questions under the chat. Spend them on questions customers actually ask.
 - Adaptive CVG: the selection engine that shows the winning variant more often once it has evidence. Needs traffic before it can learn.
@@ -22,5 +22,5 @@
 - Reach: distinct SparkleTree sessions that saw the campaign. Per tab, cleared on close. Meta reach is reported separately and never added.
 - CTR (sessions): clicks over sessions reached. The number to compare creatives on.
 - Credits: the workspace's monthly pool for AI generation and AI images. Video renders are not paid in credits; they have daily per-workspace limits. Blocked actions return `precondition_failed`; published campaigns keep serving.
-- Sandbox allowance: the count for work that runs in a sandbox browser: design checks and brand page render checks, 20 each per workspace per day, and Squid design videos, 100 a day, 300 a week and 1,000 a month per workspace.
+- Sandbox allowance: the count for work that runs in a sandbox browser: design checks and brand page render checks, 20 each per workspace per day, and campaign videos from published designs, 100 a day, 300 a week and 1,000 a month per workspace.
 - Brand site: a brand page version with more files than `index.html` (more pages, CSS, scripts, images).

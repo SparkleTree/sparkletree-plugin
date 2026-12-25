@@ -1,6 +1,6 @@
 ---
 name: surfaces-and-embed
-description: SparkleTree campaign surfaces and embedding. Put a published campaign on a website, in a React or Next.js app, on screens, kiosks and signage, or behind a QR code. Covers the edge script tag, the React SDK components (provider, Hero or Cta island, origin registration, track for Site activity), surfaces, zones and deploy. Use for embed, put it on my site, script tag, SDK, track clicks, signage, kiosk, screen, QR.
+description: Embed a SparkleTree campaign on a website, React app, display, kiosk or QR destination. Covers the SDK, event tracking and screen assignments.
 ---
 
 # Surfaces and embed
@@ -26,7 +26,7 @@ Read first: `query_campaigns` `action: list` (the campaign must be published for
 <script src="https://app.sparkletree.io/api/embed/v1/script.js?org=<org-slug>"></script>
 ```
 
-The Squid renders in place, served from the edge, showing the variant Adaptive CVG currently prefers. Nothing to redeploy when the campaign changes. The old `/embed/[id]` route is deprecated; replace it with this tag. Get the org slug from `get_platform_info` `topic: "organization"`.
+The campaign renders in place, served from the edge, showing the variant Adaptive CVG currently prefers. Nothing to redeploy when the campaign changes. The old `/embed/[id]` route is deprecated; replace it with this tag. Get the org slug from `get_platform_info` `topic: "organization"`.
 
 ## React SDK, the short version
 

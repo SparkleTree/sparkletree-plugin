@@ -1,11 +1,11 @@
 ---
 name: brand
-description: SparkleTree brand book, voice and brand page. Set up or refresh logo, colours, fonts, tone, dos and donts, messaging and the concierge answers from a website or documents, and author, edit, check, publish or revert the brand home page or a multi-page brand site. Use for import our brand, tone of voice, brand colours, brand guidelines, concierge, brand page, brand site, or onboarding a new SparkleTree workspace.
+description: Set up a SparkleTree brand from a website or files. Manage its logo, colors, voice, store assistant and website.
 ---
 
 # Brand book, voice and brand page
 
-The brand book is what every generated variant, Squid and page inherits. Get it right once and generation stays on voice; leave it empty and every campaign starts from nothing.
+The brand book is what every generated variant and page inherits. Get it right once and generation stays on voice; leave it empty and every campaign starts from nothing.
 
 Brand data writes (brand book, profile, voice, concierge, logo) need the admin role. Brand page drafts are the exception: a member can create, edit and check a draft and add files to it; publishing, reverting and deleting need an admin. The plan matters too: a workspace without an active plan cannot change brand data, a Starter workspace that holds a verified address cannot either, and every brand page action needs a plan that includes publishing a brand page. The `forbidden` answer says which. Check with `get_platform_info` `topic: "organization"`; if the user is not an admin, prepare the content and hand it over instead of calling `manage_brand`.
 

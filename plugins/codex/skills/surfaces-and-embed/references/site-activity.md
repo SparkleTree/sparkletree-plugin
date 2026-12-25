@@ -43,7 +43,7 @@ record("custom", { kind: "search", q: query, results: matches.length });
 - Every other `context` key is offered as a breakdown. Names start with a letter, then letters, digits or `_`, at most 41 characters. Values are strings, numbers, booleans or lists of those; a nested object has no value to count. A string longer than 2048 characters is dropped.
 - A number named `results` also shows how many searches found nothing. Use that name for result counts.
 - Send `path: location.pathname` (no query string) so events can be broken down by page.
-- The server adds the session, device, country and the site (from the page's own address). Do not send `device` or `pageHost`. Never send a `v3` key: it is reserved for Squid design events.
+- The server adds the session, device, country and the site (from the page's own address). Do not send `device` or `pageHost`. Never send a `v3` key: it is reserved for campaign design events.
 - Never personal data: no names, emails, phone numbers, account ids or exact locations. A search term is fine.
 - Never record impressions or clicks on campaign creative yourself; they are already counted.
 - `track` never throws and uses `keepalive`, so a tap on a link that leaves the page is still recorded. Do not wait for it.

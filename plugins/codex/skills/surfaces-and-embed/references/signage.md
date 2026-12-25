@@ -18,7 +18,7 @@
 
 ## Interactive vs passive screens
 
-The device's capability decides what the screen shows, not its shape. A touch screen or a screen with a QR bridge gets the conversational Squid with chips; a passive display gets the creative without controls. The creative always carries over. Do not gate this on aspect ratio.
+The device's capability decides what the screen shows, not its shape. A touch screen or a screen with a QR bridge gets a conversational ad with suggested questions; a passive display gets the creative without controls. The creative always carries over. Do not gate this on aspect ratio.
 
 ## Android TV
 
@@ -26,7 +26,7 @@ SparkleTree ships a signage app for Android TV. Install it on the device, pair i
 
 ## QR handoff
 
-A visitor mid-conversation with a Squid on a screen can scan and continue the same conversation on their phone. Campaign and surface QR scans are tracked as clicks tagged with campaign, surface and variant. The brand-page QR (Dashboard > Brand > Publishing) lands on the brand page, not a specific campaign.
+A visitor mid-conversation with an ad on a screen can scan and continue the same conversation on their phone. Campaign and surface QR scans are tracked as clicks tagged with campaign, surface and variant. The brand-page QR (Dashboard > Brand > Publishing) lands on the brand page, not a specific campaign.
 
 ## Copy for screens
 

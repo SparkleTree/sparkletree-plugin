@@ -1,6 +1,6 @@
 ---
 name: agency-workspaces
-description: SparkleTree operations across several client workspaces. One signed-in connection per workspace, confirm the workspace before every batch, roles and revocation. Use when an agency manages more than one SparkleTree workspace, reports across clients, or asks about switching workspace.
+description: Switch between SparkleTree client workspaces or report across clients. Confirm the workspace for each batch.
 ---
 
 # Agency and multi-workspace operations
@@ -24,7 +24,7 @@ Never infer the workspace from memory or from the campaign names you saw earlier
 
 ## Roles
 
-Connections inherit the signed-in user's role: admin, editor, member or viewer. A reporting connection should belong to a viewer; a publishing connection to a member or editor (surfaces need editor); brand writes and publishing Squid designs need an admin. Demoting or removing the user cuts every connection they made.
+Connections inherit the signed-in user's role: admin, editor, member or viewer. A reporting connection should belong to a viewer; a publishing connection to a member or editor (surfaces need editor); brand writes and publishing campaign designs need an admin. Demoting or removing the user cuts every connection they made.
 
 ## Cross-client reporting
 
