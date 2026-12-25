@@ -1,16 +1,16 @@
 ---
 name: squid-design
-description: SparkleTree custom Squid designs and templates. Find a ready-made template that suits the business or write a campaign's own HTML look (layout, typography, motion, custom slots), check it, preview it, publish it as a new variant, fill its slots, revert it, and record it as a short video with render_video mode squid. Use for design the ad, template, custom squid, make it look like our site, new layout, HTML ad, or a video of a design.
+description: SparkleTree custom Squid designs and templates. Find a ready-made template that suits the business or write a campaign's own HTML look (layout, typography, motion, custom slots), check it, preview it, attach it to its intended variant, fill its slots, revert it, and record it as a short video with render_video mode squid. Use for design the ad, template, custom squid, make it look like our site, new layout, HTML ad, or a video of a design.
 ---
 
 # Custom Squid designs
 
-A design is one HTML document plus a manifest of slots. Publishing a design does not overwrite anything: it adds a new variant carrying the design, so Adaptive CVG tests it against the existing variants. Read `skills/sparkletree` first if it is not loaded.
+A design is one HTML document plus a manifest of slots. Read `skills/sparkletree` first. Use a custom design for each new creative. Keep the intended variant ID from the content save through the visual check and publication.
 
 ## 1. Read
 
 1. `query_campaigns` `action: get_component` with `campaignId`. It returns:
-   - `liveByVariant`: which design each variant runs (none means the standard Squid).
+   - `liveByVariant`: which published design each variant runs. Also read `query_campaigns` with `action: variants`. An `editor_draft` can appear in the dashboard before a component is published. Preserve it. `content_only` has no custom design yet. For `unknown`, verify access before making assumptions.
    - `components[]`: every stored design with `previewUrl` and the `variantIds` that carry it.
    - `permissions`: `canDraft`, `canPublish`, and `publishBlockedReason` (role, shape, plan or disabled). With `shape`, `shapeBlocker` names what is missing: `conversation_off` (chat is off), `answers_off`, `answers_not_live` (answers set to preview only), `no_placeholder`, `no_copy` (the variant has no headline and body), `no_style` (the copy card has no colours), `no_variant`, or `shape_v1` (the campaign really is on the old shape).
    - `delivery`: whether the page is published and whether it needs a republish.
@@ -26,7 +26,7 @@ The Squid template library holds finished designs. When the user wants a new loo
 
 1. `manage_campaigns` `action: match_templates` with `campaignId` (member role; it changes no campaign data): the templates that suit the campaign's business, best first, each with reasons and a `previewUrl`. `mode: "cast"` spreads the picks from calm to spectacular and serious to playful. It may make a model call (30 uncached matches per workspace per day; a match is kept for 7 days), so ask first. `query_campaigns` `action: list_templates` with an optional `query` browses the whole library without a model call.
 2. Show the user two or three matches with their preview links and reasons, and let them pick.
-3. `manage_campaigns` `action: apply_template` with `campaignId` and `templateId`. Without `publish` it stores a draft design baked with the brand book and returns its `previewUrl` (member). With `publish: true` (admin, on a clear yes) it adds the design as a new variant at once; `slotValues` fills its custom slots and wins over the product and the source variant.
+3. `manage_campaigns` `action: apply_template` with `campaignId` and `templateId`. Without `publish` it stores a draft design baked with the brand book and returns its `previewUrl` (member). For an existing version, check the draft and follow section 5. With `publish: true` and `addAsNew: true` (admin, on a clear yes) it adds the design as a new variant at once; `slotValues` fills its custom slots and wins over the product and the source variant.
 4. Read `emptyClaimSlots` in the answer: price, offer, dates and other claims the template could not fill. They show empty until you set them with `update_variant` `contentStructure.squidSlots` (section 6), using the customer's real facts only. Read the `summary` back to the user.
 
 To start your own design from a template instead, `query_campaigns` `action: get_template` with `templateId` and `campaignId` returns `starter` (the template's HTML and manifest baked with the brand); change it and save it with `create_component`.
@@ -56,17 +56,21 @@ One complete HTML document (doctype to closing html tag), 512 KiB at most; CSS a
 
 Standard slots (`source: "standard"`) are greeting, headline, body and cta and are filled from the variant's copy. Custom slots (`source: "custom"`, a lowercase `name` of up to 32 characters) have a `kind` of text, list, image or url; at most 24 slots. `video.durationMs` (3000 to 60000) sets the length of a recorded video, and `video.viewport` (`"output"` or `{width, height}` in CSS px, 320 to 1920) the size the design is laid out at when it is recorded. Designs show on every surface and aspect ratio, so lay out for both portrait and landscape.
 
-`manage_campaigns` `action: create_component` with `campaignId`, `html`, `manifest` and a one-line `notes`. The member role can draft. The answer carries a `previewUrl` on the real host. Send the `previewUrl` to the user, not the `documentUrl` (a browser tab opened on the document shows nothing). Revise with another `create_component`; each call stores a new version.
+Save a draft with `manage_campaigns` `action: create_component`, `campaignId`, the intended `variantId`, `html`, `manifest` and one line of `notes`. The member role can draft. The ID pins the preview to that version’s content. Share only the returned edge `previewUrl`. A dashboard URL or `documentUrl` is unsuitable. If the link expires, request a fresh preview and confirm the variant. If it is unavailable, report the preview as unverified.
 
 ## 4. Check the draft
 
-`manage_campaigns` `action: check_component` with the `componentId` (member role; it changes no campaign data). The static checks of the HTML and manifest come back at once and cost nothing. Where browser checks are switched on, the call also starts a browser check at five sizes (360x800, 600x600, 1280x720, 1200x300 and 540x960) in a sandbox, 20 per workspace per day, which takes a minute or two: ask first, then call again until `browserCheck.status` is `done`. Open every `screenshotUrl` and look at it; a design can pass every check and still look wrong. Fix what the findings name with a new `create_component` and check the new version. When browser checks are off, `browserCheck.status` is `not_run` with the reason; open the preview at a phone and a wide size yourself. Every finding is a warning; nothing blocks publishing. The answer's `next` field summarises the check state; this skill decides what to do next.
+Run `manage_campaigns` `action: check_component` with the same `variantId` and the draft’s `componentId`. Ask before starting a sandbox check. Where enabled, wait for `browserCheck.status` to reach `done` and inspect every screenshot. Resolve blocking findings and check the new version. A failed publication can still leave a saved draft. Reuse its returned ID. Open the edge preview at phone and wide sizes and test playback, cropping, copy, CTA and overlays. Report any missing checks. A successful save or automated check alone cannot establish visual readiness.
 
 ## 5. Publish
 
-On a clear yes, and with the admin role: `manage_campaigns` `action: publish_component` with `campaignId`, `componentId`, and optionally `copyFromVariantId` (whose copy the new variant starts from) and `variantName` (default "Design v{n}"). The response names the new variant and says whether the edge republished. A retry does not add a second variant.
+With explicit approval and the admin role, use `manage_campaigns` `action: publish_component` with `campaignId`, `componentId` and exactly one destination.
 
-If the user already approved the HTML, `create_component` with `publish: true` (plus `copyFromVariantId`, `variantName`) does both steps.
+- For the first custom design on a content-only version, send the same `variantId`. Confirm that the returned ID matches and that the variant count stayed the same.
+- For a revision of a linked design, create the draft with `revisesComponentId` and publish with `replaceVariantId` where enabled. Stop if the target is protected.
+- Only when the user asks for an additional variant, send `addAsNew: true`. Optional `copyFromVariantId` and `variantName` control its starting content and name.
+
+Read the version back and inspect its edge preview. Report design publication and actual campaign delivery separately. Never switch to Add as new to get around a failed attachment.
 
 ## 6. Fill custom slots
 

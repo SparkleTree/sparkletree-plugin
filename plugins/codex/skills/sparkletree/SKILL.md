@@ -9,11 +9,15 @@ SparkleTree builds, manages and promotes a business online and on screens: brand
 
 The MCP server is `https://app.sparkletree.io/api/mcp`. Every tool runs as the signed-in user, in one workspace, with that user's role. A connection cannot reach another workspace.
 
+## Campaign creatives
+
+For a new creative, default to a custom design. Follow `squid-design` through rendered review. For a requested content edit, save exactly that edit. `create_variant` saves a new version’s copy and media and defaults to active. `update_variant` edits an existing version. Neither authors a design. Preserve the variant ID through design, checks and approval. Report content saved, draft authored, preview inspected and published separately.
+
 ## Pick the skill
 
 | The user wants | Skill |
 |---|---|
-| A new campaign from a product link or a goal | `launch-campaign` |
+| A new campaign or creative variant | `launch-campaign` and `squid-design` |
 | Products, product photos, uploading a file, a CSV import | `products` |
 | The brand book, voice, colours, concierge answers, the brand home page or a multi-page brand site | `brand` |
 | A custom Squid design (their own HTML look), a ready-made template, a design check, or a video of a design | `squid-design` |

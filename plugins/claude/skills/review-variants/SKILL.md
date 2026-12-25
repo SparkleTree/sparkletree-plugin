@@ -7,6 +7,8 @@ description: SparkleTree variant review. Critique a campaign's variants against 
 
 Read first: `query_campaigns` `action: get` with `include: ["variants", "products"]`, and `query_brand` `action: get` for voice and rules. If the campaign has traffic, `query_analytics` `action: cvg_dashboard` with the `campaignId` tells you what is winning; a variant with under a few hundred sessions is not yet evidence either way.
 
+For creative review, also read `query_campaigns` with `action: variants`. Record each `designState`. A content-only version still needs a design for a full creative request. Follow `skills/squid-design`. Inspect the signed edge preview on phone and wide layouts. Check poster cropping, text already embedded in artwork, overlapping headlines, playback, CTA and chat placement. A screenshot alone cannot verify playback. Report exactly what you inspected and what remains unverified.
+
 Then run the checklist in `references/checklist.md` on every active variant. Report per variant, in this order: verdict (keep, edit, retire), findings with the exact text quoted, proposed replacement text.
 
 ## Rules

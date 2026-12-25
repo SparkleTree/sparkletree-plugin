@@ -29,7 +29,11 @@ On approval, `generate_campaign` `mode: start` with the intent shaped as in `ski
 
 If generation fails, tell the user the error and its remedy in plain words. `mode: regenerate` from the failing `fromStep` is the fix for a partial run; it costs credits again and checks the image credits the same way, so confirm.
 
-## 4. Review
+## 4. Design and review
+
+For each intended variant, read `query_campaigns` with `action: variants`. Keep the ID of each version. For manual creation use `create_variant` once per intended version for the content, with `isActive: false` when staging on a running campaign. A successful content save is sufficient for a content-only request.
+
+For a new creative, follow `skills/squid-design` to author and check a custom design for that ID. Review the rendered result before recommending launch. An editor draft belongs in the editor. Leave publication, activation and deployment pending until the user approves them.
 
 `query_campaigns` `action: variants` on the new campaign. Run `skills/review-variants` on them. Present the findings as a diff-style list. Apply approved edits with `manage_campaigns` `action: update_variant`. Saves republish automatically.
 

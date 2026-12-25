@@ -2,6 +2,11 @@
 
 Any change to a tool schema on the server bumps the plugin version, gets a note here for the OpenAI re-review, and is batched into a Cursor release.
 
+## 0.7.17
+
+- Registry `server.json` 1.13.0 adds signed edge previews, design state and explicit design publication destinations. A first design attaches to its variant with `variantId`. Clients adding another variant now specify `addAsNew: true`.
+- Campaign skills now include custom design authoring and rendered review. Copy and media edits stay independent.
+
 ## 0.7.16
 
 - OpenAI refused 0.7.15 under 4.2b-c ("the plugin's headless setup appears to collect a workspace API key"), and Anthropic's directory held it for a person's approval (signing in with a key, sending data elsewhere, fetching instructions from a server, running a little-known package). This release removes every one of those from the plugin folders.
